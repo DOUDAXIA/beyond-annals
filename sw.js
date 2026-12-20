@@ -1,6 +1,6 @@
 'use strict';
 
-var CACHE_NAME = 'beyond-annals-v2';
+var CACHE_NAME = 'beyond-annals-v3';
 var SHELL_FILES = [
   './',
   './index.html',

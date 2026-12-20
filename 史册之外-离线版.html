@@ -279,7 +279,9 @@ button:focus-visible,
 }
 
 .era-tabs {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   padding: 3px;
   gap: 3px;
   background: var(--panel);
@@ -1125,7 +1127,7 @@ button:focus-visible,
 
 .side-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   background: var(--panel);
@@ -2675,6 +2677,386 @@ button:focus-visible,
   line-height: 1.45;
 }
 
+/* ---------- Internal affairs, diplomacy & spies ---------- */
+
+.state-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  margin-bottom: 10px;
+  background: #13171d;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.state-subtab {
+  padding: 7px 5px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.state-subtab:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.state-subtab.active {
+  background: var(--raised);
+  color: #f2ecdf;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.state-metric {
+  min-width: 0;
+  padding: 8px 9px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.sm-label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--dim);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.state-metric strong {
+  display: block;
+  color: #f2ecdf;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.state-metric small {
+  display: block;
+  margin-top: 4px;
+  color: #969da7;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.state-bar {
+  height: 4px;
+  margin-top: 5px;
+  background: #29313b;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.state-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+}
+
+.state-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 2px 0 8px;
+}
+
+.state-section-head strong {
+  color: #efe8da;
+  font-size: 13px;
+}
+
+.state-section-head span {
+  color: var(--dim);
+  font-size: 10px;
+}
+
+.state-action-list,
+.diplo-action-list,
+.spy-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.state-action-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.sac-main {
+  min-width: 0;
+}
+
+.sac-title {
+  color: #efe8da;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sac-main p {
+  margin: 3px 0 4px;
+  color: #aeb4bd;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.sac-gain {
+  color: #caa963;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.sac-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  min-width: 58px;
+}
+
+.sac-cost {
+  color: var(--dim);
+  font-size: 9px;
+  line-height: 1.35;
+  text-align: right;
+}
+
+.state-note {
+  margin: 10px 0 0;
+  color: #8f97a2;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.state-target-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 9px;
+}
+
+.state-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.state-target:hover {
+  color: var(--text);
+}
+
+.state-target.active {
+  color: #f2ecdf;
+  border-color: var(--border-strong);
+  background: var(--raised);
+}
+
+.diplo-card,
+.spy-card {
+  padding: 9px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.diplo-card {
+  margin-bottom: 9px;
+}
+
+.diplo-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.diplo-head strong {
+  display: block;
+  color: #efe8da;
+  font-size: 13px;
+}
+
+.diplo-head div span {
+  display: block;
+  margin-top: 2px;
+  color: var(--dim);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.diplo-status {
+  flex: 0 0 auto;
+  padding: 3px 6px;
+  background: #1b2129;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.diplo-status.is-truce {
+  color: #8fc1ea;
+  border-color: rgba(127, 177, 223, 0.42);
+  background: rgba(127, 177, 223, 0.09);
+}
+
+.diplo-status.is-alliance {
+  color: #e5c783;
+  border-color: rgba(212, 168, 75, 0.45);
+  background: rgba(212, 168, 75, 0.09);
+}
+
+.diplo-rel-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--dim);
+  font-size: 10px;
+}
+
+.diplo-rel-row strong {
+  color: #d9d3c7;
+}
+
+.diplo-bar {
+  height: 5px;
+  margin-top: 4px;
+}
+
+.diplo-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 9px;
+  text-align: left;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.diplo-action:hover {
+  border-color: var(--border-strong);
+  background: var(--raised);
+}
+
+.diplo-action.is-lack {
+  border-color: rgba(227, 125, 115, 0.26);
+}
+
+.da-main {
+  min-width: 0;
+}
+
+.da-main strong {
+  display: block;
+  color: #efe8da;
+  font-size: 11px;
+}
+
+.da-main small {
+  display: block;
+  margin-top: 2px;
+  color: #9ca3ad;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.da-cost {
+  flex: 0 0 auto;
+  color: var(--dim);
+  font-size: 9px;
+  text-align: right;
+}
+
+.spy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.spy-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.spy-head strong {
+  display: block;
+  color: #efe8da;
+  font-size: 12px;
+}
+
+.spy-head span {
+  display: block;
+  margin-top: 2px;
+  color: #a3aab4;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.spy-cd {
+  flex: 0 0 auto;
+  color: var(--dim) !important;
+  white-space: nowrap;
+}
+
+.spy-target-line,
+.spy-cost {
+  color: #c6a861;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.spy-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.state-select {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 0 7px;
+  background: #13171d;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: #d9d3c7;
+  font: inherit;
+  font-size: 10px;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1120px) {
@@ -2740,11 +3122,13 @@ button:focus-visible,
 
   .era-tabs {
     display: flex;
+    flex-wrap: wrap;
     width: 100%;
   }
 
   .era-tab {
-    flex: 1;
+    flex: 1 1 calc(25% - 3px);
+    min-width: 0;
     padding: 8px 6px;
     font-size: 12px;
   }
@@ -2834,8 +3218,28 @@ button:focus-visible,
   }
 
   .side-tab {
-    font-size: 11px;
-    padding: 7px 2px;
+    gap: 3px;
+    font-size: 10px;
+    padding: 7px 1px;
+  }
+
+  .side-tab .icon-sm {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 auto;
+  }
+
+  .state-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .state-action-card {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .sac-side {
+    min-width: 52px;
   }
 
   .battle-grid {
@@ -3001,7 +3405,7 @@ button:focus-visible,
     seal: '民国',
     intro: '1936 年，末法时代忽然松动。昆仑地脉一夜复苏，失传的吐纳术、剑诀与炼器法重现江湖。四路军阀割据一方，武林门派、洞天福地、海外异士纷纷入局。枪炮仍在，宗师也已下山。',
     highlights: ['西安惊变：少帅通电与华山剑帖同时抵达', '卢沟桥枪声：武林大会共商大义', '龙脉觉醒：抢占洞天福地，淬炼军阵'],
-    startRes: { ic: 70, pp: 12, mp: 24, qi: 5 },
+    startRes: { ic: 70, pp: 12, mp: 24, qi: 5, food: 18, pay: 14 },
     units: {
       main: { name: '步兵师', short: '步', desc: '廉价可靠的常规部队，守土有余，攻坚不足。' },
       elite: { name: '重装师', short: '精', desc: '枪炮齐备的攻坚主力，进攻极强，防御偏弱。' },
@@ -3166,7 +3570,7 @@ button:focus-visible,
     seal: '三国',
     intro: '初平元年，董卓乱政，关东群雄并起。与史书不同的是，这个时代的名将皆有万夫不当之勇，方士能呼风唤雨，传国玉玺里封着一条真龙。洛阳城外，十八路诸侯的旌旗与剑光遮天蔽日。',
     highlights: ['十八路诸侯讨董：会盟还是坐观', '传国玉玺现世：献玺正名或炼化龙气', '左慈授道：方士团与九鼎龙脉'],
-    startRes: { ic: 70, pp: 12, mp: 24, qi: 5 },
+    startRes: { ic: 70, pp: 12, mp: 24, qi: 5, food: 18, pay: 14 },
     units: {
       main: { name: '步卒营', short: '步', desc: '持盾结阵的常规步卒，守土有余，攻坚不足。' },
       elite: { name: '虎豹骑', short: '精', desc: '披甲执锐的精锐骑兵，冲锋陷阵，所向披靡。' },
@@ -3340,7 +3744,7 @@ button:focus-visible,
     seal: '大唐',
     intro: '天宝十四载，渔阳鼙鼓将响未响。长安的霓裳羽衣曲仍在飘荡，蜀山剑修却已望见北方煞气冲天。这是一个剑仙与陌刀并存的大唐：诗仙能御剑，胡将身负狼神血脉，昆仑墟中的上古仙门正准备重开。',
     highlights: ['渔阳鼙鼓：范阳铁骑与长安剑仙的对决', '马嵬驿兵变：军心与仙缘如何取舍', '昆仑墟现世：举国探索或封印上古仙门'],
-    startRes: { ic: 70, pp: 12, mp: 24, qi: 5 },
+    startRes: { ic: 70, pp: 12, mp: 24, qi: 5, food: 18, pay: 14 },
     units: {
       main: { name: '陌刀队', short: '陌', desc: '如墙而进，人马俱碎。攻守均衡的唐军基础战力。' },
       elite: { name: '神策军', short: '神', desc: '披明光铠的精锐，冲锋陷阵，势如破竹。' },
@@ -3504,6 +3908,757 @@ button:focus-visible,
     ]
   };
 
+  var CHU_HAN = {
+    id: 'chu_han',
+    name: '高武楚汉',
+    subtitle: '前206 · 兵家与黄石传承',
+    year: 206,
+    bc: true,
+    startMonth: 0,
+    maxTurns: 24,
+    seal: '楚汉',
+    intro: '秦失其鹿，天下共逐。项羽以霸王之姿裂土封侯，刘邦暗藏黄石天书入汉中，齐地墨家机关城与南越百越巫门同时入局。这个时代既有兵家战阵，也有剑修斩将、墨者守城与诸侯争鼎。',
+    highlights: ['彭城之战：霸王铁骑与诸侯联军的正面碰撞', '黄石天书：兵家传承与墨家机关同时现世', '垓下之围：历史终局能否被武道改写'],
+    startRes: { ic: 68, pp: 12, mp: 24, qi: 5, food: 20, pay: 15 },
+    units: {
+      main: { name: '诸侯步卒', short: '步', desc: '据关守仓的常规军阵，稳定可靠。' },
+      elite: { name: '霸王铁骑', short: '骑', desc: '重甲长戟，专为正面破阵而建。' },
+      mystic: { name: '兵家玄士', short: '玄', desc: '通晓阵法与机关的修行者，以灵气催动奇门。' }
+    },
+    factions: [
+      {
+        id: 'xichu', name: '西楚', leader: '项羽', color: '#d76a5a', capital: 'pengcheng',
+        mods: { atk: 0.18, mpMult: 0.1 }, bonus: '攻击 +18%，人力 +10%',
+        blurb: '力拔山兮气盖世。霸王与虞姬并肩，楚地铁骑纵横中原，诸侯闻戟声而色变。',
+        aiBias: ['military', 'military', 'industry'],
+        heroes: [
+          { id: 'ch_xiangyu', name: '项羽', title: '西楚霸王', realm: '天骄', desc: '重瞳开阖，戟落如雷。随军出征时攻击大幅提升。', atk: 0.26, def: 0.1 },
+          { id: 'ch_yuji', name: '虞姬', title: '剑舞绝尘', realm: '剑罡', desc: '双剑随舞，既能护阵，也能在乱军中取敌将首级。', atk: 0.14, def: 0.14 }
+        ]
+      },
+      {
+        id: 'han', name: '汉军', leader: '刘邦', color: '#5b9bd5', capital: 'hanzhong',
+        mods: { ppFlat: 1, def: 0.1 }, bonus: '政治点 +1/月，防御 +10%',
+        blurb: '明修栈道，暗度陈仓。韩信将兵，张良运筹，黄石老人留下的天书正在改变兵家传承。',
+        aiBias: ['industry', 'military', 'mystic'],
+        heroes: [
+          { id: 'ch_hanxin', name: '韩信', title: '兵仙', realm: '宗师', desc: '多多益善，背水列阵。驻防时尤善以少胜多。', atk: 0.2, def: 0.13 },
+          { id: 'ch_zhangliang', name: '张良', title: '黄石传人', realm: '炼神', desc: '运筹帷幄，以奇门遁甲扰乱敌阵。', atk: 0.1, def: 0.19 }
+        ]
+      },
+      {
+        id: 'qi', name: '齐国', leader: '田荣', color: '#d4a84b', capital: 'linzi',
+        mods: { icMult: 0.16, def: 0.08 }, bonus: '工业 +16%，防御 +8%',
+        blurb: '临淄富庶，墨家余脉在城中筑起机关与守城器械，鲁仲连一纸书信可抵十万雄兵。',
+        aiBias: ['industry', 'mystic', 'military'],
+        heroes: [
+          { id: 'ch_tianrong', name: '田荣', title: '齐地霸主', realm: '化劲', desc: '据城自守，熟稔齐地军阵，攻守均衡。', atk: 0.14, def: 0.12 },
+          { id: 'ch_luzhonglian', name: '鲁仲连', title: '墨侠纵横', realm: '暗劲', desc: '以机关与辩术周旋诸侯，守城时可稳固全线。', atk: 0.08, def: 0.17 }
+        ]
+      },
+      {
+        id: 'nanyue', name: '南越', leader: '赵佗', color: '#55a884', capital: 'panyu',
+        mods: { qiFlat: 1, mpMult: 0.15 }, bonus: '灵气 +1/月，人力 +15%',
+        blurb: '百越群山藏灵脉，瘴雨深处有巫门与墨家女巨子。赵佗闭关自守，只待中原两败俱伤。',
+        aiBias: ['mystic', 'industry', 'military'],
+        heroes: [
+          { id: 'ch_zhaotuo', name: '赵佗', title: '南越武王', realm: '化劲', desc: '老成持重，善守岭南关隘。', atk: 0.12, def: 0.16 },
+          { id: 'ch_moju', name: '墨家女巨子', title: '机关守城师', realm: '炼神', desc: '以机关兽与连弩护城，守御之力冠绝南越。', atk: 0.1, def: 0.2 }
+        ]
+      }
+    ],
+    regions: [
+      { id: 'pengcheng', name: '彭城', x: 452, y: 252, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'xichu', units: u(3, 1, 1) },
+      { id: 'julu', name: '巨鹿', x: 458, y: 174, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'xichu', units: u(2, 1) },
+      { id: 'hanzhong', name: '汉中', x: 188, y: 310, terrain: '山地', def: 1.35, yield: { ic: 3, mp: 4, qi: 2 }, vp: 2, owner: 'han', units: u(3, 1, 1) },
+      { id: 'xingyang', name: '荥阳', x: 372, y: 256, terrain: '关隘', def: 1.3, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'han', units: u(2, 1) },
+      { id: 'linzi', name: '临淄', x: 512, y: 142, terrain: '名城', def: 1.2, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'qi', units: u(3, 1, 1) },
+      { id: 'handan', name: '邯郸', x: 420, y: 126, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'qi', units: u(2) },
+      { id: 'panyu', name: '番禺', x: 416, y: 428, terrain: '密林', def: 1.2, yield: { ic: 4, mp: 4, qi: 2 }, vp: 2, owner: 'nanyue', units: u(3, 1, 1) },
+      { id: 'kuiji', name: '会稽', x: 536, y: 344, terrain: '水乡', def: 1.15, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'nanyue', units: u(2, 1) },
+      { id: 'xianyang', name: '咸阳', x: 258, y: 232, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 3, qi: 2 }, vp: 3, owner: 'neutral', units: u(3, 1, 1) },
+      { id: 'luoyang', name: '洛阳', x: 346, y: 214, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'neutral', units: u(3, 1) },
+      { id: 'jiangling', name: '江陵', x: 326, y: 318, terrain: '水乡', def: 1.15, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
+      { id: 'gaixia', name: '垓下', x: 462, y: 332, terrain: '平原', def: 1.1, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(4, 2) }
+    ],
+    edges: [
+      ['hanzhong', 'xianyang'], ['hanzhong', 'jiangling'], ['xianyang', 'luoyang'],
+      ['xianyang', 'jiangling'], ['luoyang', 'xingyang'], ['luoyang', 'handan'],
+      ['handan', 'linzi'], ['handan', 'julu'], ['julu', 'linzi'], ['julu', 'pengcheng'],
+      ['xingyang', 'pengcheng'], ['xingyang', 'jiangling'], ['pengcheng', 'gaixia'],
+      ['pengcheng', 'kuiji'], ['gaixia', 'kuiji'], ['gaixia', 'jiangling'],
+      ['gaixia', 'panyu'], ['jiangling', 'panyu'], ['kuiji', 'panyu']
+    ],
+    focuses: makeFocuses({
+      industry: [
+        ['约法三章', '废除苛法，安抚关中百姓，让人心与粮仓一同归附。'],
+        ['关中屯田', '军士且耕且守，荒地重新长出军粮与兵源。'],
+        ['巴蜀漕运', '修栈道、疏水道，把巴蜀钱粮源源不断送往前线。']
+      ],
+      military: [
+        ['楚军锐士', '精选力能扛鼎的勇士，编成重甲冲击军阵。'],
+        ['甬道护粮', '沿河筑垒护住粮道，让大军深入敌境也不断炊。'],
+        ['十面埋伏', '演练多路合围与夜袭战法，专破名将精兵。']
+      ],
+      mystic: [
+        ['黄石授书', '寻访黄石遗脉，参悟兵家天书中的奇门阵图。'],
+        ['墨家机关', '招揽墨者制造连弩、云梯与机关守城兽。'],
+        ['兵家玄阵', '以灵气催动军阵，让凡人士卒也能抗衡宗师。']
+      ]
+    }),
+    events: [
+      {
+        id: 'ch_pengcheng', turn: 3, title: '彭城之战', random: false,
+        text: '诸侯联军趁楚军主力北征，席卷彭城。项羽率三万铁骑回师，虞姬的剑光已映在泗水之上。',
+        options: [
+          { label: '霸王回师，正面破阵', result: '楚骑如雷贯入联军侧翼，半日之间山河变色。', effects: { res: { food: 6, pay: 5, qi: 2 }, state: { morale: 7 }, mods: { atk: 0.05 } } },
+          { label: '请墨家守城，拖垮联军', result: '机关弩车封死街巷，联军粮尽自退。', effects: { res: { ic: 16, food: 8 }, state: { legitimacy: 4 }, mods: { def: 0.05 } } }
+        ]
+      },
+      {
+        id: 'ch_xingyang', turn: 8, title: '荥阳对峙', random: false,
+        text: '楚汉隔鸿沟相望，甬道屡遭骑兵截断。张良献上一卷黄石残篇，说可筑阵护粮。',
+        options: [
+          { label: '筑甬道，稳守粮线', result: '粮车昼夜不绝，守军士气重新稳住。', effects: { res: { food: 12, pay: 5 }, state: { morale: 5 }, mods: { def: 0.06 } } },
+          { label: '夜渡鸿沟，奇袭楚营', result: '玄士引雷破栅，楚军粮草被焚去大半。', effects: { res: { qi: 3, pay: 4 }, state: { corruption: -3 }, mods: { atk: 0.06 } } }
+        ]
+      },
+      {
+        id: 'ch_gaixia', turn: 14, title: '垓下之围', random: false,
+        text: '四面楚歌起于夜色，诸侯军阵连绵百里。有兵家宗师说，这一战本可结束乱世，也可能让武道凌驾王权。',
+        options: [
+          { label: '合围定鼎，结束战乱', result: '垓下灯火连营，天下诸侯第一次看见统一的可能。', effects: { res: { pp: 9, food: 8 }, state: { legitimacy: 8 }, units: { elite: 1 } } },
+          { label: '请霸王突围，另开决战', result: '一骑破阵而出，历史被硬生生撕开一道新的岔路。', effects: { res: { qi: 4, pay: 3 }, state: { morale: 6 }, mods: { atk: 0.07 } } }
+        ]
+      },
+      {
+        id: 'ch_yuefa', random: true, title: '约法三章',
+        text: '关中父老捧酒相迎，请你的军队承诺不掠百姓、不毁田舍。',
+        options: [
+          { label: '当众立约，秋毫无犯', result: '百姓奔走相告，关中人心中第一次有了明主。', effects: { res: { food: 10, mp: 4 }, state: { morale: 7, legitimacy: 4 } } },
+          { label: '收编秦库，扩充军资', result: '府库充实，却也留下几分贪墨的阴影。', effects: { res: { ic: 22, food: 6 }, state: { corruption: 4 } } }
+        ]
+      },
+      {
+        id: 'ch_mo_city', random: true, title: '墨家机关城',
+        text: '山谷中现出一座会自行转动的木城，墨者守在门前，只问来者是否愿意止战。',
+        options: [
+          { label: '与墨者立约，请其守城', result: '机关兽入营助战，城墙一夜增高三尺。', effects: { res: { ic: -10, qi: 3 }, state: { legitimacy: 3 }, mods: { def: 0.07 } } },
+          { label: '学其机关术，编入军工', result: '工匠带回一批连弩图纸，军工产量明显上升。', effects: { res: { ic: 18 }, mods: { icMult: 0.04 } } }
+        ]
+      },
+      {
+        id: 'ch_huangshi', random: true, title: '黄石天书',
+        text: '桥下老人再传一卷兵法，书页空白，只有持卷者以灵气观之才现字迹。',
+        options: [
+          { label: '静心参悟兵家奇门', result: '你从空白书页中看见山川与兵阵重叠，胸中豁然开朗。', effects: { res: { qi: 4 }, state: { legitimacy: 3 }, mods: { atk: 0.04, def: 0.03 } } },
+          { label: '把天书拓印给诸军校尉', result: '兵家阵法不再只属于少数人，各军战力稳步提升。', effects: { res: { pp: 7, pay: 5 }, units: { elite: 1 } } }
+        ]
+      }
+    ]
+  };
+
+  var JINGKANG = {
+    id: 'jingkang',
+    name: '高武靖康',
+    subtitle: '1126 · 武林群雄护南渡',
+    year: 1126,
+    startMonth: 0,
+    maxTurns: 24,
+    seal: '靖康',
+    intro: '靖康元年，金骑南下，汴京危如累卵。朝廷倚仗城防与火药，武林门派却掌握着内功、枪阵与护城大阵。宗泽守东京，岳飞初露锋芒，西夏与金国也在争夺西北灵脉。国难当前，江湖与庙堂必须决定谁先放下旧怨。',
+    highlights: ['汴京保卫战：火炮、宗泽与少林武僧同守孤城', '靖康之变：护驾南渡或死守旧都', '黄天荡水战：宗师与楼船封锁大江'],
+    startRes: { ic: 70, pp: 13, mp: 25, qi: 5, food: 21, pay: 15 },
+    units: {
+      main: { name: '厢军步卒', short: '步', desc: '守城经验丰富的宋军基础部队。' },
+      elite: { name: '背嵬精骑', short: '精', desc: '严整精锐，既能冲阵也能护住中军。' },
+      mystic: { name: '武林义军', short: '义', desc: '各派高手组成的护城队，擅长守御与破阵。' }
+    },
+    factions: [
+      {
+        id: 'song', name: '北宋朝廷', leader: '赵桓', color: '#5b9bd5', capital: 'bianjing',
+        mods: { icMult: 0.15, def: 0.1 }, bonus: '工业 +15%，防御 +10%',
+        blurb: '汴京有百万军民与天下最精良的军器监，宗泽白发守城，刘锜率八字军死战不退。',
+        aiBias: ['industry', 'military', 'mystic'],
+        heroes: [
+          { id: 'jk_zongze', name: '宗泽', title: '东京留守', realm: '宗师', desc: '老当益壮，守城如铁，军中威望极高。', atk: 0.11, def: 0.2 },
+          { id: 'jk_liuqi', name: '刘锜', title: '八字军统帅', realm: '化劲', desc: '顺昌一战成名，善以精锐破敌骑。', atk: 0.17, def: 0.1 }
+        ]
+      },
+      {
+        id: 'jin', name: '金国铁骑', leader: '完颜宗望', color: '#83a85c', capital: 'huining',
+        mods: { atk: 0.18, mpMult: 0.12 }, bonus: '攻击 +18%，人力 +12%',
+        blurb: '女真铁骑自白山黑水间卷来，完颜宗弼与娄室皆为当世名将，萨满战鼓能令军阵不溃。',
+        aiBias: ['military', 'military', 'industry'],
+        heroes: [
+          { id: 'jk_wuzhu', name: '完颜宗弼', title: '金兀术', realm: '化劲', desc: '铁浮屠统领，冲锋陷阵时铁甲如潮。', atk: 0.2, def: 0.08 },
+          { id: 'jk_loushi', name: '完颜娄室', title: '白山战将', realm: '暗劲', desc: '追亡逐北，最善击溃敌军后阵。', atk: 0.16, def: 0.08 }
+        ]
+      },
+      {
+        id: 'wulin', name: '武林群雄', leader: '周侗', color: '#d4a84b', capital: 'xiangyang',
+        mods: { qiFlat: 1, def: 0.12 }, bonus: '灵气 +1/月，防御 +12%',
+        blurb: '少林、武当、全真与江湖义士结盟，岳飞枪挑金牌，周侗坐镇襄阳，誓守汉家山河。',
+        aiBias: ['mystic', 'military', 'industry'],
+        heroes: [
+          { id: 'jk_yuefei', name: '岳飞', title: '精忠枪圣', realm: '宗师', desc: '沥泉枪出如龙，军阵与武道合一。', atk: 0.24, def: 0.12 },
+          { id: 'jk_zhou', name: '周侗', title: '陕西铁臂', realm: '化劲', desc: '桃李满天下，临阵时能稳住全军士气。', atk: 0.14, def: 0.15 }
+        ]
+      },
+      {
+        id: 'xixia', name: '西夏', leader: '李乾顺', color: '#d0715a', capital: 'xingqing',
+        mods: { def: 0.16, mpMult: 0.1 }, bonus: '防御 +16%，人力 +10%',
+        blurb: '贺兰山下，西夏铁鹞子与密宗国师并立。中原大乱之际，河西走廊的灵脉成了必争之地。',
+        aiBias: ['mystic', 'military', 'industry'],
+        heroes: [
+          { id: 'jk_tuoba', name: '拓跋苍', title: '铁鹞子统领', realm: '化劲', desc: '重甲连环，守隘时骑兵如墙。', atk: 0.15, def: 0.14 },
+          { id: 'jk_guoshi', name: '西夏国师', title: '贺兰密僧', realm: '炼神', desc: '以密法加持城防，削弱来犯之敌。', atk: 0.09, def: 0.19 }
+        ]
+      }
+    ],
+    regions: [
+      { id: 'bianjing', name: '汴京', x: 410, y: 232, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'song', units: u(3, 1, 1) },
+      { id: 'xiangzhou', name: '相州', x: 446, y: 190, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'song', units: u(2, 1) },
+      { id: 'huining', name: '会宁', x: 542, y: 72, terrain: '雪原', def: 1.2, yield: { ic: 3, mp: 5, qi: 1 }, vp: 2, owner: 'jin', units: u(3, 1, 1) },
+      { id: 'taiyuan', name: '太原', x: 346, y: 158, terrain: '山地', def: 1.35, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'jin', units: u(2, 1) },
+      { id: 'zhending', name: '真定', x: 430, y: 160, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'jin', units: u(2) },
+      { id: 'xiangyang', name: '襄阳', x: 334, y: 316, terrain: '名城', def: 1.35, yield: { ic: 4, mp: 4, qi: 2 }, vp: 3, owner: 'wulin', units: u(3, 1, 1) },
+      { id: 'linan', name: '临安', x: 504, y: 334, terrain: '名城', def: 1.2, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'wulin', units: u(2, 1) },
+      { id: 'xingqing', name: '兴庆', x: 188, y: 176, terrain: '高原', def: 1.3, yield: { ic: 3, mp: 4, qi: 2 }, vp: 2, owner: 'xixia', units: u(3, 1, 1) },
+      { id: 'yanan', name: '延安', x: 244, y: 210, terrain: '山地', def: 1.3, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'xixia', units: u(2) },
+      { id: 'luoyang', name: '洛阳', x: 342, y: 228, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 3, qi: 1 }, vp: 3, owner: 'neutral', units: u(3, 1) },
+      { id: 'zhuxianzhen', name: '朱仙镇', x: 414, y: 276, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
+      { id: 'huangtiandang', name: '黄天荡', x: 504, y: 290, terrain: '水乡', def: 1.25, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(4, 2) }
+    ],
+    edges: [
+      ['huining', 'zhending'], ['huining', 'taiyuan'], ['zhending', 'taiyuan'],
+      ['zhending', 'xiangzhou'], ['zhending', 'bianjing'], ['zhending', 'luoyang'],
+      ['taiyuan', 'yanan'], ['taiyuan', 'luoyang'], ['yanan', 'xingqing'],
+      ['yanan', 'luoyang'], ['xingqing', 'luoyang'], ['luoyang', 'bianjing'],
+      ['luoyang', 'xiangyang'], ['bianjing', 'xiangzhou'], ['bianjing', 'zhuxianzhen'],
+      ['bianjing', 'xiangyang'], ['zhuxianzhen', 'xiangyang'], ['zhuxianzhen', 'huangtiandang'],
+      ['xiangyang', 'huangtiandang'], ['xiangyang', 'linan'], ['huangtiandang', 'linan']
+    ],
+    focuses: makeFocuses({
+      industry: [
+        ['汴京军器监', '重整军器监，昼夜赶制火药、神臂弓与重甲。'],
+        ['漕运南粮', '打通汴河与江南漕运，让前线永远不缺粮草与军饷。'],
+        ['江南工坊', '把临安、泉州的工坊收归统筹，重建南方军工体系。']
+      ],
+      military: [
+        ['东京保卫战', '征发军民加固城防，组织弓弩手与民壮同守孤城。'],
+        ['八字军', '招募志愿将士，面刺赤心，练成一支死战不退的精兵。'],
+        ['背嵬军', '以骑步协同为核心，训练可与铁浮屠正面交锋的王牌。']
+      ],
+      mystic: [
+        ['少林武库', '请少林高僧开武库，把护寺棍阵改编为军阵。'],
+        ['全真护国醮', '设坛护国，借山川灵脉稳固城防与军心。'],
+        ['武林盟约', '召集各派掌门共立盟书，让江湖义士有统一号令。']
+      ]
+    }),
+    events: [
+      {
+        id: 'jk_bianjing', turn: 3, title: '汴京被围', random: false,
+        text: '金军铁骑列阵城下，火炮与投石机日夜轰鸣。宗泽登上城头，请武林群雄共守最后一道外壕。',
+        options: [
+          { label: '火炮与宗师同守城头', result: '火光映亮汴京城墙，金军第一次在城下付出惨重代价。', effects: { res: { food: 8, pay: 5, qi: 2 }, state: { morale: 7 }, mods: { def: 0.06 } } },
+          { label: '开城门夜袭金营', result: '岳飞率精骑突入敌营，烧毁粮车与攻城器械。', effects: { res: { pay: 4, qi: 3 }, state: { legitimacy: 5 }, mods: { atk: 0.06 } } }
+        ]
+      },
+      {
+        id: 'jk_nandu', turn: 8, title: '靖康之变', random: false,
+        text: '汴京外城失守，朝堂乱作一团。有人请皇帝固守待援，有人请武林护送宗室南渡，另立新都。',
+        options: [
+          { label: '护送宗室南渡，保存社稷', result: '大江之上船队绵延，武林高手沿岸护送，朝廷火种得以延续。', effects: { res: { food: 10, pp: 8 }, state: { legitimacy: 6 }, units: { main: 2 } } },
+          { label: '死守汴京，等待勤王军', result: '城墙在炮火中屹立，各地勤王军开始向旧都汇聚。', effects: { res: { pay: 6, qi: 3 }, state: { morale: 8 }, mods: { def: 0.08 } } }
+        ]
+      },
+      {
+        id: 'jk_huangtiandang', turn: 14, title: '黄天荡水战', random: false,
+        text: '金军舟师被困黄天荡，江面雾起。梁红玉亲擂战鼓，水寨与武林船帮准备封死出口。',
+        options: [
+          { label: '联舟锁江，水陆合击', result: '鼓声震彻大江，金军船队被火筏与铁索困在芦荡之中。', effects: { res: { food: 8, pay: 6 }, state: { morale: 7 }, units: { elite: 1 } } },
+          { label: '放其归路，伏击北撤之敌', result: '你放出一道缺口，却在两岸每一处渡口都埋下伏兵。', effects: { res: { pp: 7, qi: 3 }, state: { legitimacy: 5 }, mods: { atk: 0.05 } } }
+        ]
+      },
+      {
+        id: 'jk_damo', random: true, title: '达摩洞异象',
+        text: '嵩山古洞石壁自行渗出金光，少林僧众说这是祖师留下的护国伏魔功。',
+        options: [
+          { label: '请高僧下山授艺', result: '一批军士学会护体真气，守城时人人能多扛三箭。', effects: { res: { qi: 3, food: 5 }, state: { legitimacy: 4 }, mods: { def: 0.06 } } },
+          { label: '封洞护持，只取药经', result: '武僧带回药方与丹丸，军中伤病明显减少。', effects: { res: { food: 8, pay: 4 }, state: { morale: 5 } } }
+        ]
+      },
+      {
+        id: 'jk_liangshan', random: true, title: '梁山泊义军',
+        text: '水泊好汉遣使来见，愿以舟师助战，只求朝廷赦免旧罪并给一纸军粮。',
+        options: [
+          { label: '招安义军，编入水师', result: '梁山水手熟悉港汊，水师一夜之间多了数十条快船。', effects: { res: { food: -6, mp: 5 }, state: { legitimacy: 3 }, units: { main: 1 } } },
+          { label: '只借水路，不涉招安', result: '义军送来粮船与向导，双方暂以义气相交。', effects: { res: { food: 11, pay: 4 }, state: { morale: 4 } } }
+        ]
+      },
+      {
+        id: 'jk_gold_token', random: true, title: '金牌急召',
+        text: '宫中使者一日连发数道金牌，催促前线宗师回朝。营中将领面面相觑，军心开始浮动。',
+        options: [
+          { label: '当众拒绝金牌，军令从权', result: '你说出那句将在外君命有所不受，全军欢声雷动。', effects: { res: { pp: -3, pay: 5 }, state: { morale: 6 }, mods: { atk: 0.05 } } },
+          { label: '奉诏回朝，整肃朝局', result: '你带着亲军回朝清理主和派，朝堂终于恢复秩序。', effects: { res: { pp: 9, food: 5 }, state: { legitimacy: 6, corruption: -4 } } }
+        ]
+      }
+    ]
+  };
+
+  var SUI_MO = {
+    id: 'sui_mo',
+    name: '高武隋末',
+    subtitle: '617 · 门阀佛道争天下',
+    year: 617,
+    startMonth: 0,
+    maxTurns: 24,
+    seal: '隋末',
+    intro: '大业十三年，雁门之外的烽烟已经烧到中原。瓦岗军据洛口仓聚众数十万，唐国公府坐镇关中，夏王窦建德经营河北，王世充挟僧兵死守洛阳。门阀、佛门、道门与起义军都在寻找同一样东西：足以改朝换代的粮仓、铁骑与灵脉。',
+    highlights: ['洛口仓之争：粮仓决定群雄谁能活下去', '虎牢关会战：双锏、玄甲与僧兵的正面碰撞', '河北争鼎：门阀联姻与道门龙脉的选择'],
+    startRes: { ic: 70, pp: 13, mp: 25, qi: 5, food: 21, pay: 15 },
+    units: {
+      main: { name: '关陇府兵', short: '府', desc: '来自军府与坞堡的基础步卒，守土稳定。' },
+      elite: { name: '玄甲锐骑', short: '甲', desc: '人马俱甲的精锐骑兵，擅长正面破阵。' },
+      mystic: { name: '佛道护法', short: '护', desc: '僧兵与道门羽士组成的特殊军阵，能布阵守城。' }
+    },
+    factions: [
+      {
+        id: 'wagang', name: '瓦岗军', leader: '李密', color: '#d76a5a', capital: 'wagang',
+        mods: { atk: 0.15, mpMult: 0.15 }, bonus: '攻击 +15%，人力 +15%',
+        blurb: '瓦岗寨聚山东豪杰，秦琼双锏冠绝一时。占据洛口仓后，义军第一次拥有问鼎天下的粮草。',
+        aiBias: ['military', 'industry', 'military'],
+        heroes: [
+          { id: 'sui_limi', name: '李密', title: '魏公', realm: '宗师', desc: '善抚士卒、调度诸将，能使瓦岗军一夜成军。', atk: 0.16, def: 0.12 },
+          { id: 'sui_qinqiong', name: '秦琼', title: '双锏神将', realm: '化劲', desc: '双锏破甲，临阵先登，最善正面冲阵。', atk: 0.22, def: 0.08 }
+        ]
+      },
+      {
+        id: 'tang', name: '唐国公府', leader: '李渊', color: '#5b9bd5', capital: 'changan',
+        mods: { icMult: 0.16, ppFlat: 1 }, bonus: '工业 +16%，政治点 +1/月',
+        blurb: '关陇门阀与太原铁骑合流，李世民亲率玄甲军纵横中原。楼观道脉愿以关中龙脉换取护国盟约。',
+        aiBias: ['industry', 'military', 'mystic'],
+        heroes: [
+          { id: 'sui_liyuan', name: '李渊', title: '唐国公', realm: '炼神', desc: '出身关陇贵胄，善用门阀与人心，政治优势极高。', atk: 0.1, def: 0.15 },
+          { id: 'sui_lishimin', name: '李世民', title: '天策上将', realm: '宗师', desc: '玄甲军所向披靡，既善冲锋，也能在乱军中破敌中军。', atk: 0.25, def: 0.1 }
+        ]
+      },
+      {
+        id: 'xia', name: '夏王义军', leader: '窦建德', color: '#d4a84b', capital: 'leshou',
+        mods: { mpMult: 0.22, def: 0.08 }, bonus: '人力 +22%，防御 +8%',
+        blurb: '窦建德在河北劝课农桑，义军军纪严明。程咬金三板斧与乡民铁骑，是夏国最可靠的锋刃。',
+        aiBias: ['industry', 'military', 'industry'],
+        heroes: [
+          { id: 'sui_doujiande', name: '窦建德', title: '夏王', realm: '宗师', desc: '仁厚而得民心，行军时粮草与兵源源源不断。', atk: 0.13, def: 0.16 },
+          { id: 'sui_chengyaojin', name: '程咬金', title: '三板斧猛将', realm: '暗劲', desc: '斧势刚猛，最善在野战中以力破巧。', atk: 0.21, def: 0.07 }
+        ]
+      },
+      {
+        id: 'zheng', name: '郑国', leader: '王世充', color: '#55a884', capital: 'luoyang',
+        mods: { def: 0.18, qiFlat: 1 }, bonus: '防御 +18%，灵气 +1/月',
+        blurb: '王世充挟洛阳坚城与佛门僧兵，又网罗江湖奇人。红线女夜入侯门，佛塔之下藏着护城阵眼。',
+        aiBias: ['mystic', 'military', 'industry'],
+        heroes: [
+          { id: 'sui_wangshichong', name: '王世充', title: '郑帝', realm: '炼神', desc: '善守洛阳，借僧兵与城防消耗来犯之敌。', atk: 0.09, def: 0.19 },
+          { id: 'sui_hongxiannv', name: '红线女', title: '江湖奇侠', realm: '化劲', desc: '飞檐走壁，夜入敌营如履平地，专长破坏与奇袭。', atk: 0.14, def: 0.1 }
+        ]
+      }
+    ],
+    regions: [
+      { id: 'wagang', name: '瓦岗', x: 428, y: 228, terrain: '平原', def: 1.15, yield: { ic: 4, mp: 5, qi: 1 }, vp: 2, owner: 'wagang', units: u(3, 1, 1) },
+      { id: 'liyang', name: '黎阳', x: 442, y: 190, terrain: '粮仓', def: 1.2, yield: { ic: 4, mp: 5, qi: 0 }, vp: 2, owner: 'wagang', units: u(2, 1) },
+      { id: 'changan', name: '长安', x: 270, y: 246, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 2 }, vp: 3, owner: 'tang', units: u(3, 1, 1) },
+      { id: 'taiyuan', name: '太原', x: 340, y: 150, terrain: '山地', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'tang', units: u(2, 1) },
+      { id: 'leshou', name: '乐寿', x: 482, y: 142, terrain: '平原', def: 1.15, yield: { ic: 5, mp: 5, qi: 1 }, vp: 2, owner: 'xia', units: u(3, 1, 1) },
+      { id: 'youzhou', name: '幽州', x: 516, y: 100, terrain: '关隘', def: 1.25, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'xia', units: u(2, 1) },
+      { id: 'luoyang', name: '洛阳', x: 368, y: 238, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 2 }, vp: 3, owner: 'zheng', units: u(3, 1, 1) },
+      { id: 'hulao', name: '虎牢关', x: 398, y: 254, terrain: '关隘', def: 1.45, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'zheng', units: u(3, 1) },
+      { id: 'jiangdu', name: '江都', x: 512, y: 314, terrain: '水乡', def: 1.2, yield: { ic: 6, mp: 4, qi: 0 }, vp: 3, owner: 'neutral', units: u(3, 1) },
+      { id: 'xiangyang', name: '襄阳', x: 350, y: 304, terrain: '名城', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
+      { id: 'jiangling', name: '江陵', x: 334, y: 344, terrain: '水乡', def: 1.2, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(2, 1) },
+      { id: 'baling', name: '巴陵', x: 374, y: 386, terrain: '湖泽', def: 1.18, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(2) }
+    ],
+    edges: [
+      ['changan', 'taiyuan'], ['changan', 'xiangyang'], ['taiyuan', 'luoyang'],
+      ['taiyuan', 'youzhou'], ['leshou', 'youzhou'], ['leshou', 'liyang'],
+      ['leshou', 'luoyang'], ['liyang', 'wagang'], ['liyang', 'hulao'],
+      ['wagang', 'hulao'], ['wagang', 'luoyang'], ['luoyang', 'hulao'],
+      ['luoyang', 'xiangyang'], ['hulao', 'xiangyang'], ['hulao', 'jiangdu'],
+      ['xiangyang', 'jiangling'], ['xiangyang', 'jiangdu'], ['jiangling', 'baling'],
+      ['jiangling', 'jiangdu'], ['baling', 'jiangdu']
+    ],
+    focuses: makeFocuses({
+      industry: [
+        ['洛口仓城', '扩建洛口仓与转运码头，让军粮可以支撑长期大战。'],
+        ['河东盐铁', '收拢河东盐池与铁矿，以盐利换军费、以精铁铸兵甲。'],
+        ['运河漕运', '疏浚运河与粮道，把关东、河北的财赋送往前线。']
+      ],
+      military: [
+        ['瓦岗锐骑', '从山东豪杰中精选骑手，建立机动灵活的义军骑兵。'],
+        ['玄甲军', '以精铁打造人马重甲，训练能正面冲垮敌阵的王牌。'],
+        ['虎牢关城', '增筑关墙与瓮城，让洛阳东面的门户固若金汤。']
+      ],
+      mystic: [
+        ['佛门僧兵', '请嵩山与洛阳高僧编练僧兵，以护城阵守护要地。'],
+        ['楼观道脉', '迎楼观道士入幕，借关中龙脉为军阵加持。'],
+        ['运河龙脉', '沿运河灵脉布置镇水阵，稳固粮道与城防。']
+      ]
+    }),
+    events: [
+      {
+        id: 'sui_luokou', turn: 3, title: '洛口仓之争', random: false,
+        text: '洛口仓门大开，百万石粮米足以养活数十万大军。瓦岗诸将与门阀使者同时抵达仓城，谁都不肯空手而归。',
+        options: [
+          { label: '开仓散粮，广纳义士', result: '仓门一开，饥民与豪杰从四面八方涌来，瓦岗声势震动中原。', effects: { res: { food: 12, mp: 8 }, state: { morale: 7, legitimacy: 3 } } },
+          { label: '封仓配给，先供大军', result: '军粮被牢牢控制在手中，各营士气稳定，只是民间多有怨言。', effects: { res: { food: 8, pay: 6 }, state: { corruption: 3 }, mods: { def: 0.04 } } }
+        ]
+      },
+      {
+        id: 'sui_hulao', turn: 8, title: '虎牢关会战', random: false,
+        text: '虎牢关下旌旗蔽日，玄甲军与瓦岗锐骑隔关对峙。王世充的僧兵在城头结阵，红线女却已潜入关内。',
+        options: [
+          { label: '列阵攻关，以正兵决胜', result: '战鼓声中两军主力撞在一起，关墙上下杀声震天。', effects: { res: { pay: 5, qi: 2 }, state: { morale: 6 }, units: { elite: 1 }, mods: { atk: 0.05 } } },
+          { label: '里应外合，夜袭关城', result: '关内火光突起，佛门阵眼被破，守军顿时大乱。', effects: { res: { qi: 3, pp: 6 }, state: { corruption: -3 }, mods: { atk: 0.03, def: 0.04 } } }
+        ]
+      },
+      {
+        id: 'sui_hebei', turn: 14, title: '河北争鼎', random: false,
+        text: '河北诸郡联名送来劝进表，门阀愿意出粮出兵，却要求保留世袭与佛寺田产。与此同时，楼观道使带来关中龙脉将醒的消息。',
+        options: [
+          { label: '与门阀盟誓，先定河北', result: '世族子弟与乡兵一同入营，河北粮道迅速恢复，政令也少了阻力。', effects: { res: { ic: 18, food: 10 }, state: { legitimacy: 6 }, units: { main: 1 } } },
+          { label: '清查寺田，均给流民', result: '佛寺田产被重新丈量，流民得田后纷纷参军，只是地方怨气暗生。', effects: { res: { mp: 10, food: 8 }, state: { morale: 8, corruption: -4 }, mods: { mpMult: 0.04 } } }
+        ]
+      },
+      {
+        id: 'sui_fohui', random: true, title: '嵩山佛会',
+        text: '嵩山法会上，僧众为乱世该护国还是避世争论不休。一位老僧捧出寺中封存多年的护法金身。',
+        options: [
+          { label: '请僧兵下山护城', result: '数百武僧披甲入营，守城阵法立即多了一层变化。', effects: { res: { food: 5, qi: 3 }, state: { legitimacy: 3 }, mods: { def: 0.05 } } },
+          { label: '捐资修寺，换取药经', result: '寺庙回赠药方与药材，军中伤病明显减少。', effects: { res: { ic: -8, food: 8 }, state: { morale: 4 } } }
+        ]
+      },
+      {
+        id: 'sui_clan', random: true, title: '关陇门阀',
+        text: '几家关陇大族设宴相邀，席间不谈兵事，只问新朝建立后由谁执掌选官与盐铁。',
+        options: [
+          { label: '允诺门阀，换取钱粮', result: '世家送来大批钱粮与子弟，你的军中多了不少熟悉政务的人才。', effects: { res: { ic: 20, pay: 6 }, state: { corruption: 4 }, mods: { icMult: 0.03 } } },
+          { label: '只取才能，限制世袭', result: '寒门士子得到拔擢，门阀虽不悦，却不敢公开反对。', effects: { res: { pp: 8, mp: 4 }, state: { legitimacy: 5, corruption: -2 } } }
+        ]
+      },
+      {
+        id: 'sui_canal', random: true, title: '运河异象',
+        text: '运河水面夜间泛起青光，船夫说水底有古阵转动，能使粮船逆流而行。',
+        options: [
+          { label: '派玄士入水探阵', result: '玄士带回一块刻着水纹的阵石，粮道上的灵气明显变浓。', effects: { res: { qi: 4, food: 6 }, mods: { qiFlat: 1 } } },
+          { label: '封锁河段，详查实情', result: '你查出是旧隋水师暗藏机关，缴获了一批运粮船与图纸。', effects: { res: { ic: 16, food: 8 }, units: { main: 1 } } }
+        ]
+      }
+    ]
+  };
+
+  var MINGMO = {
+    id: 'mingmo',
+    name: '高武明末',
+    subtitle: '1643 · 边军流寇与关外铁骑',
+    year: 1643,
+    startMonth: 0,
+    maxTurns: 24,
+    seal: '明末',
+    intro: '崇祯十六年，大明内外交困。孙传庭与卢象升率边军苦苦支撑，李自成的大顺军席卷中原，皇太极与多尔衮在关外整编铁骑，东林武林盟则守住了江南的最后一片文脉。当火器、铁路与宗门绝学同时出现在战场上，每个人都必须决定：天下究竟由谁来救。',
+    highlights: ['京师告急：边军火炮与东林剑侠同守危城', '山海关抉择：关外铁骑、边军与大顺军三方角力', '南都风云：东林武林盟能否保住半壁江山'],
+    startRes: { ic: 68, pp: 12, mp: 24, qi: 5, food: 20, pay: 15 },
+    units: {
+      main: { name: '边镇步卒', short: '边', desc: '久经战阵的边军步卒，守城经验丰富。' },
+      elite: { name: '关宁铁骑', short: '骑', desc: '披甲持械的精锐骑兵，适合突击与追击败军。' },
+      mystic: { name: '武林义士', short: '侠', desc: '各派弟子组成的特殊队伍，擅长夜袭与守城。' }
+    },
+    factions: [
+      {
+        id: 'ming', name: '大明边军', leader: '崇祯帝', color: '#5b9bd5', capital: 'beijing',
+        mods: { def: 0.18, icMult: 0.1 }, bonus: '防御 +18%，工业 +10%',
+        blurb: '京营与九边精锐两面受敌，孙传庭守潼关，卢象升血战巨鹿。火器与忠勇尚能支撑一时，却难解粮饷两缺。',
+        aiBias: ['military', 'industry', 'military'],
+        heroes: [
+          { id: 'mm_sunchuanting', name: '孙传庭', title: '秦军统帅', realm: '宗师', desc: '善守关隘，能把疲惫边军组织成铜墙铁壁。', atk: 0.15, def: 0.18 },
+          { id: 'mm_luxiangsheng', name: '卢象升', title: '天雄军主帅', realm: '化劲', desc: '临阵不退，率天雄军直冲敌阵时可令全军振奋。', atk: 0.21, def: 0.12 }
+        ]
+      },
+      {
+        id: 'dashun', name: '大顺军', leader: '李自成', color: '#d76a5a', capital: 'xian',
+        mods: { atk: 0.16, mpMult: 0.16 }, bonus: '攻击 +16%，人力 +16%',
+        blurb: '均田免赋的旗号传遍中原，饥民从者如流。红娘子率女营夜袭官仓，大顺军正在逼近北京的最后屏障。',
+        aiBias: ['military', 'military', 'industry'],
+        heroes: [
+          { id: 'mm_lizicheng', name: '李自成', title: '闯王', realm: '宗师', desc: '善于发动百姓与收编义军，军粮和人力越打越多。', atk: 0.2, def: 0.1 },
+          { id: 'mm_hongniangzi', name: '红娘子', title: '红巾女将', realm: '暗劲', desc: '轻功绝顶，最善潜入敌营焚粮斩将。', atk: 0.15, def: 0.1 }
+        ]
+      },
+      {
+        id: 'qing', name: '关外铁骑', leader: '皇太极', color: '#83a85c', capital: 'shengjing',
+        mods: { atk: 0.2, mpMult: 0.12 }, bonus: '攻击 +20%，人力 +12%',
+        blurb: '八旗铁骑与萨满战鼓威震辽东。皇太极统筹诸部，多尔衮统军入关，白山黑水间的灵脉为铁甲加持。',
+        aiBias: ['military', 'mystic', 'industry'],
+        heroes: [
+          { id: 'mm_hongtaiji', name: '皇太极', title: '大清皇帝', realm: '宗师', desc: '善用诸部与汉臣，政治与军略并重。', atk: 0.18, def: 0.15 },
+          { id: 'mm_dorgun', name: '多尔衮', title: '摄政王', realm: '天骄', desc: '统率八旗铁骑冲阵，锋锐冠绝关外。', atk: 0.26, def: 0.08 }
+        ]
+      },
+      {
+        id: 'donglin', name: '东林武林盟', leader: '史可法', color: '#d4a84b', capital: 'nanjing',
+        mods: { qiFlat: 1, def: 0.14 }, bonus: '灵气 +1/月，防御 +14%',
+        blurb: '江南书院与武林门派结盟，以气节相砥砺。史可法督师扬州，顾炎武奔走天下，试图为乱世留下文明火种。',
+        aiBias: ['mystic', 'industry', 'military'],
+        heroes: [
+          { id: 'mm_shikefa', name: '史可法', title: '扬州督师', realm: '宗师', desc: '孤城死守，文人风骨与铁血军阵合而为一。', atk: 0.12, def: 0.22 },
+          { id: 'mm_guyanwu', name: '顾炎武', title: '亭林剑儒', realm: '炼神', desc: '知行合一，以经世之学整顿军政与地方民心。', atk: 0.1, def: 0.15 }
+        ]
+      }
+    ],
+    regions: [
+      { id: 'beijing', name: '北京', x: 438, y: 146, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'ming', units: u(3, 1, 1) },
+      { id: 'ningyuan', name: '宁远', x: 492, y: 158, terrain: '关隘', def: 1.4, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'ming', units: u(3, 1) },
+      { id: 'taiyuan', name: '太原', x: 340, y: 172, terrain: '山地', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'ming', units: u(2, 1) },
+      { id: 'xian', name: '西安', x: 286, y: 246, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'dashun', units: u(3, 1, 1) },
+      { id: 'kaifeng', name: '开封', x: 386, y: 250, terrain: '平原', def: 1.2, yield: { ic: 5, mp: 5, qi: 0 }, vp: 2, owner: 'dashun', units: u(3, 1) },
+      { id: 'shengjing', name: '盛京', x: 536, y: 104, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 5, qi: 1 }, vp: 3, owner: 'qing', units: u(3, 1, 1) },
+      { id: 'monan', name: '漠南', x: 344, y: 92, terrain: '草原', def: 1.1, yield: { ic: 3, mp: 5, qi: 1 }, vp: 2, owner: 'qing', units: u(2, 1) },
+      { id: 'nanjing', name: '南京', x: 462, y: 322, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'donglin', units: u(3, 1, 1) },
+      { id: 'yangzhou', name: '扬州', x: 470, y: 286, terrain: '水乡', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'donglin', units: u(2, 1) },
+      { id: 'wuchang', name: '武昌', x: 374, y: 326, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'donglin', units: u(2, 1) },
+      { id: 'shanhaiguan', name: '山海关', x: 478, y: 160, terrain: '关隘', def: 1.5, yield: { ic: 3, mp: 4, qi: 1 }, vp: 3, owner: 'neutral', units: u(4, 2) },
+      { id: 'chengdu', name: '成都', x: 218, y: 352, terrain: '平原', def: 1.2, yield: { ic: 5, mp: 5, qi: 2 }, vp: 2, owner: 'neutral', units: u(3, 1) }
+    ],
+    edges: [
+      ['shengjing', 'shanhaiguan'], ['shengjing', 'ningyuan'], ['shengjing', 'monan'],
+      ['shanhaiguan', 'ningyuan'], ['shanhaiguan', 'beijing'], ['ningyuan', 'beijing'],
+      ['monan', 'beijing'], ['monan', 'taiyuan'], ['beijing', 'taiyuan'],
+      ['beijing', 'kaifeng'], ['taiyuan', 'xian'], ['taiyuan', 'kaifeng'],
+      ['xian', 'kaifeng'], ['xian', 'chengdu'], ['xian', 'wuchang'],
+      ['kaifeng', 'wuchang'], ['kaifeng', 'yangzhou'], ['wuchang', 'yangzhou'],
+      ['wuchang', 'chengdu'], ['wuchang', 'nanjing'], ['yangzhou', 'nanjing']
+    ],
+    focuses: makeFocuses({
+      industry: [
+        ['京城火器局', '重整神机营与火器工坊，让火炮重新开上城头。'],
+        ['漕运盐课', '清理漕粮与盐税，为边军筹措军饷。'],
+        ['江南织造', '把江南织造与海外贸易收归统筹，重建财税命脉。']
+      ],
+      military: [
+        ['关宁铁骑', '整编关宁军马队，训练能与八旗正面交锋的骑兵。'],
+        ['天雄军', '从河北乡勇中选拔精锐，组成纪律严明的援军。'],
+        ['九边烽燧', '修复长城烽燧与关隘，让边军能够彼此呼应。']
+      ],
+      mystic: [
+        ['东林剑会', '召集江南剑侠共立盟约，以武学守护文脉。'],
+        ['辽东萨满阵', '收拢辽东灵脉与萨满战鼓，以秘法稳固军心。'],
+        ['均田玄令', '借民间教门与武林声望推行均田，聚拢流民之心。']
+      ]
+    }),
+    events: [
+      {
+        id: 'mm_beijing', turn: 3, title: '京师告急', random: false,
+        text: '大顺军前锋已过居庸关，京城粮价一日三涨。朝堂有人主张南迁，有人请边军回援，东林武林盟则送来一封血书。',
+        options: [
+          { label: '固守京师，诏令勤王', result: '勤王诏书飞传天下，边军与武林义士开始向北京集结。', effects: { res: { food: 10, pay: 5 }, state: { morale: 7, legitimacy: 4 }, mods: { def: 0.06 } } },
+          { label: '护送朝廷南迁，保存中枢', result: '车驾沿运河南下，江南的钱粮与文官体系重新运转起来。', effects: { res: { ic: 18, pp: 7 }, state: { legitimacy: 5 }, units: { main: 1 } } }
+        ]
+      },
+      {
+        id: 'mm_shanhaiguan', turn: 8, title: '山海关抉择', random: false,
+        text: '山海关外八旗列阵，关内大顺军使者催开关门。守关将领只问一句：究竟为谁守这天下？',
+        options: [
+          { label: '闭关拒敌，联合边军', result: '关门轰然落下，关宁铁骑与武林高手同登城头。', effects: { res: { food: 8, pay: 6, qi: 2 }, state: { morale: 6 }, units: { elite: 1 }, mods: { def: 0.05 } } },
+          { label: '开关出击，以战止战', result: '关门大开，精锐骑兵直冲敌阵，关外烟尘遮天蔽日。', effects: { res: { pay: 5, qi: 3 }, state: { legitimacy: 4 }, mods: { atk: 0.07 } } }
+        ]
+      },
+      {
+        id: 'mm_nanjing', turn: 14, title: '南都风云', random: false,
+        text: '江南士绅拥立新君，东林武林盟与旧朝权臣争持不下。南京城头的剑光与奏章一同飞向你的案前。',
+        options: [
+          { label: '拥立新君，重整朝纲', result: '新朝在南京立起旗帜，江南钱粮与人心重新归拢。', effects: { res: { pp: 9, food: 10 }, state: { legitimacy: 8, corruption: -3 }, units: { main: 1 } } },
+          { label: '由武林盟监国，广开言路', result: '各派掌门与士绅共议国事，朝堂虽嘈杂，百姓却看到了新的气象。', effects: { res: { pp: 6, qi: 3 }, state: { morale: 8 }, mods: { qiFlat: 1 } } }
+        ]
+      },
+      {
+        id: 'mm_swords', random: true, title: '东林剑会',
+        text: '江南各派在秦淮河畔举行剑会，有人愿北上抗敌，有人坚持先清君侧。',
+        options: [
+          { label: '请剑侠北上助战', result: '数十名剑侠踏上北上的船，军中多了一支来去如风的奇兵。', effects: { res: { food: 5, qi: 3 }, units: { mystic: 1 }, mods: { atk: 0.04 } } },
+          { label: '留镇江南，训练乡勇', result: '剑会改为武馆讲武，江南各地很快练出一批守土乡勇。', effects: { res: { mp: 8, pp: 4 }, state: { morale: 4 }, mods: { def: 0.04 } } }
+        ]
+      },
+      {
+        id: 'mm_grain', random: true, title: '流民军粮',
+        text: '中原流民涌向军营，愿以劳力换一口粮食。军中粮官却担心粮草不够支撑到年底。',
+        options: [
+          { label: '以工代赈，编入屯田', result: '流民在荒地间开渠筑垒，军营周围很快出现新的粮田。', effects: { res: { food: 12, mp: 8 }, state: { morale: 5 } } },
+          { label: '挑选青壮，余者遣散', result: '军中补入一批精壮，但粮食压力与民间怨气仍未消散。', effects: { res: { mp: 10, food: 4 }, state: { corruption: 3 }, units: { main: 1 } } }
+        ]
+      },
+      {
+        id: 'mm_saman', random: true, title: '关外萨满',
+        text: '辽东雪原上，萨满战鼓连续三夜不歇。派出的斥候带回一块刻着狼纹的寒铁。',
+        options: [
+          { label: '仿制战鼓，振奋军心', result: '鼓声入营，将士血脉偾张，连伤兵都握紧了兵刃。', effects: { res: { pay: 5, qi: 2 }, state: { morale: 6 }, mods: { atk: 0.04 } } },
+          { label: '把寒铁送入军器监', result: '寒铁铸成一批新式刀甲，边军装备焕然一新。', effects: { res: { ic: 16 }, mods: { def: 0.04 }, units: { elite: 1 } } }
+        ]
+      }
+    ]
+  };
+
+  var TAIPING = {
+    id: 'taiping',
+    name: '高武太平天国',
+    subtitle: '1851 · 教门湘军与西洋枪队',
+    year: 1851,
+    startMonth: 0,
+    maxTurns: 24,
+    seal: '太平',
+    intro: '咸丰元年，金田村竖起太平旗号。拜上帝教的信众、湘乡的团练、上海的洋枪队与隐世宗门同时被卷入这场席卷半壁江山的战争。石达开与苏三娘率太平军北上，曾国藩、左宗棠练兵湘楚，而洋炮与飞剑将在长江两岸相遇。',
+    highlights: ['金田揭竿：教门信众与江湖义军合流', '湘江血战：湘军水师对决太平军', '天京风云：西洋枪炮与隐世宗门介入战局'],
+    startRes: { ic: 68, pp: 12, mp: 25, qi: 5, food: 21, pay: 15 },
+    units: {
+      main: { name: '团练乡勇', short: '勇', desc: '临时招募的乡勇与团练，守土顽强。' },
+      elite: { name: '洋枪队', short: '枪', desc: '接受西式操练的精锐部队，火力凶猛。' },
+      mystic: { name: '宗门弟子', short: '宗', desc: '隐世宗门派出的武修，擅长奇袭与护阵。' }
+    },
+    factions: [
+      {
+        id: 'taiping', name: '太平天国', leader: '洪秀全', color: '#d76a5a', capital: 'tianjing',
+        mods: { mpMult: 0.2, atk: 0.1 }, bonus: '人力 +20%，攻击 +10%',
+        blurb: '拜上帝教信众从广西一路北上，石达开用兵如神，苏三娘率女营冲锋。人人相信天命在身，军中士气极高。',
+        aiBias: ['military', 'military', 'industry'],
+        heroes: [
+          { id: 'tp_shidakai', name: '石达开', title: '翼王', realm: '宗师', desc: '十九岁统军，机动灵活，善在绝境中反败为胜。', atk: 0.23, def: 0.1 },
+          { id: 'tp_susanniang', name: '苏三娘', title: '女营统帅', realm: '化劲', desc: '飞刀夜袭，率女营深入敌后烧毁粮械。', atk: 0.16, def: 0.11 }
+        ]
+      },
+      {
+        id: 'xiang', name: '湘军', leader: '咸丰帝', color: '#5b9bd5', capital: 'changsha',
+        mods: { def: 0.18, icMult: 0.12 }, bonus: '防御 +18%，工业 +12%',
+        blurb: '曾国藩以乡谊与理学编练湘军，结硬寨、打呆仗。左宗棠招募楚勇，洋务工匠为军中打造新式火炮。',
+        aiBias: ['industry', 'military', 'industry'],
+        heroes: [
+          { id: 'xg_zengguofan', name: '曾国藩', title: '湘军统帅', realm: '宗师', desc: '结硬寨、打呆仗，所守之地稳如磐石。', atk: 0.13, def: 0.21 },
+          { id: 'xg_zuozongtang', name: '左宗棠', title: '楚军主帅', realm: '化劲', desc: '用兵果决，楚军进攻时锐不可当。', atk: 0.22, def: 0.1 }
+        ]
+      },
+      {
+        id: 'western', name: '西洋枪队', leader: '上海洋枪会', color: '#55a884', capital: 'shanghai',
+        mods: { atk: 0.17, icMult: 0.15 }, bonus: '攻击 +17%，工业 +15%',
+        blurb: '租界商团与雇佣军官带来后装步枪和线列战术。华尔与戈登训练常胜军，火炮与蒸汽船改变了战场。',
+        aiBias: ['industry', 'military', 'industry'],
+        heroes: [
+          { id: 'tw_wallace', name: '华尔', title: '常胜军统领', realm: '暗劲', desc: '以洋枪线列与近战刀术结合，冲锋果断。', atk: 0.2, def: 0.09 },
+          { id: 'tw_gordon', name: '戈登', title: '洋枪教官', realm: '化劲', desc: '善于组织炮阵与攻坚，攻城时火力尤为猛烈。', atk: 0.24, def: 0.08 }
+        ]
+      },
+      {
+        id: 'mystic', name: '隐世宗门', leader: '玄门宗主', color: '#d4a84b', capital: 'wudang',
+        mods: { qiFlat: 1, def: 0.15 }, bonus: '灵气 +1/月，防御 +15%',
+        blurb: '武当、青城与龙虎山不愿见神州灵脉被战火焚尽，派出弟子守护洞天。他们既可与朝廷合作，也可能支持能结束乱世的一方。',
+        aiBias: ['mystic', 'military', 'mystic'],
+        heroes: [
+          { id: 'tm_xuanzhen', name: '玄真道长', title: '武当护法', realm: '炼神', desc: '以太极阵守护要地，能抵消猛烈炮火。', atk: 0.11, def: 0.2 },
+          { id: 'tm_tianshi', name: '龙虎天师', title: '正一传人', realm: '宗师', desc: '符箓雷法冠绝江南，可借山川灵脉增强军势。', atk: 0.18, def: 0.14 }
+        ]
+      }
+    ],
+    regions: [
+      { id: 'tianjing', name: '天京', x: 456, y: 314, terrain: '名城', def: 1.3, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'taiping', units: u(3, 1, 1) },
+      { id: 'anchang', name: '安庆', x: 418, y: 316, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'taiping', units: u(2, 1) },
+      { id: 'jiujiang', name: '九江', x: 420, y: 350, terrain: '水乡', def: 1.2, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'taiping', units: u(2, 1) },
+      { id: 'changsha', name: '长沙', x: 372, y: 382, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 5, qi: 1 }, vp: 3, owner: 'xiang', units: u(3, 1, 1) },
+      { id: 'wuchang', name: '武昌', x: 368, y: 330, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'xiang', units: u(3, 1) },
+      { id: 'anqing', name: '安庆水师', x: 398, y: 300, terrain: '水乡', def: 1.2, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'xiang', units: u(2, 1) },
+      { id: 'shanghai', name: '上海', x: 530, y: 332, terrain: '名城', def: 1.25, yield: { ic: 8, mp: 4, qi: 0 }, vp: 3, owner: 'western', units: u(3, 1, 1) },
+      { id: 'guangzhou', name: '广州', x: 466, y: 448, terrain: '名城', def: 1.2, yield: { ic: 7, mp: 5, qi: 0 }, vp: 3, owner: 'western', units: u(3, 1) },
+      { id: 'wudang', name: '武当', x: 304, y: 318, terrain: '山地', def: 1.4, yield: { ic: 3, mp: 4, qi: 2 }, vp: 2, owner: 'mystic', units: u(2, 1, 1) },
+      { id: 'chengdu', name: '成都', x: 216, y: 356, terrain: '平原', def: 1.2, yield: { ic: 5, mp: 5, qi: 2 }, vp: 2, owner: 'mystic', units: u(2, 1) },
+      { id: 'yangzhou', name: '扬州', x: 472, y: 280, terrain: '水乡', def: 1.2, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
+      { id: 'guilin', name: '桂林', x: 316, y: 414, terrain: '山地', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) }
+    ],
+    edges: [
+      ['guilin', 'changsha'], ['guilin', 'guangzhou'], ['guilin', 'wudang'],
+      ['changsha', 'wuchang'], ['changsha', 'jiujiang'], ['changsha', 'anqing'],
+      ['wuchang', 'anqing'], ['wuchang', 'jiujiang'], ['wuchang', 'yangzhou'],
+      ['wuchang', 'wudang'], ['wuchang', 'chengdu'], ['wudang', 'chengdu'],
+      ['anqing', 'jiujiang'], ['anqing', 'anchang'], ['anqing', 'yangzhou'],
+      ['jiujiang', 'anchang'], ['jiujiang', 'tianjing'], ['anchang', 'tianjing'],
+      ['tianjing', 'yangzhou'], ['tianjing', 'shanghai'], ['yangzhou', 'shanghai'],
+      ['shanghai', 'guangzhou']
+    ],
+    focuses: makeFocuses({
+      industry: [
+        ['江南制造局', '仿造洋枪、火炮与蒸汽船，建立近代军工体系。'],
+        ['长江漕运', '控制沿江码头与粮仓，让南北物资水路畅通。'],
+        ['盐茶专卖', '整顿盐茶税课，为长期战争筹措稳定军饷。']
+      ],
+      military: [
+        ['湘军水师', '打造炮船与水营，沿长江争夺制水权。'],
+        ['常胜军操典', '聘请洋员训练线列步兵，提高全军火力与纪律。'],
+        ['太平女营', '整编女兵与民团，守卫后方并支援前线。']
+      ],
+      mystic: [
+        ['武当剑阵', '请武当道长下山布阵，让普通乡勇也能结阵御敌。'],
+        ['龙虎雷坛', '设坛借江南灵脉，以雷符强化军阵与城防。'],
+        ['隐世盟约', '召集青城、武当与江湖散修，共守神州洞天。']
+      ]
+    }),
+    events: [
+      {
+        id: 'tp_jintian', turn: 3, title: '金田揭竿', random: false,
+        text: '金田村外聚集了数万信众与乡民，旗帜在雨中展开。有人主张立即北上，有人建议先与当地团练谈判。',
+        options: [
+          { label: '即刻北上，趁势攻城', result: '队伍冒着大雨冲出山谷，太平军的旗号第一次震动广西。', effects: { res: { mp: 10, pay: 5 }, state: { morale: 8 }, mods: { atk: 0.05 } } },
+          { label: '先整编乡民，稳住粮道', result: '各营按乡里编组，粮草和伤员都有人照应，军纪大为改善。', effects: { res: { food: 12, pp: 5 }, state: { legitimacy: 5 }, units: { main: 1 } } }
+        ]
+      },
+      {
+        id: 'tp_xiangjiang', turn: 8, title: '湘江血战', random: false,
+        text: '湘军水师沿江而下，炮船与太平军船队在湘江相遇。两岸宗门弟子各为其主，剑光与炮火交织。',
+        options: [
+          { label: '水陆并进，强渡湘江', result: '炮声震彻江面，太平军冒着弹雨抢上对岸，阵地上尸横遍野。', effects: { res: { pay: 4, qi: 2 }, state: { morale: 7 }, mods: { atk: 0.06 } } },
+          { label: '夜凿船底，火攻水师', result: '数十条火船顺流而下，湘军水师一时陷入火海。', effects: { res: { food: 8, qi: 3 }, state: { corruption: -2 }, units: { elite: 1 } } }
+        ]
+      },
+      {
+        id: 'tp_tianjing', turn: 14, title: '天京风云', random: false,
+        text: '天京城内诸王意见不一，城外洋枪队与湘军炮声渐近。武当与龙虎山使者同时登门，愿为守城出一份力。',
+        options: [
+          { label: '诸王同心，固守天京', result: '诸王在城头歃血为盟，城中百姓与守军同登城墙。', effects: { res: { food: 10, pay: 6 }, state: { legitimacy: 7, morale: 5 }, mods: { def: 0.06 } } },
+          { label: '请宗门布阵，反攻外围', result: '太极阵与雷符同时亮起，守军趁势杀出重围。', effects: { res: { qi: 4, pp: 7 }, units: { mystic: 1 }, mods: { atk: 0.05, def: 0.04 } } }
+        ]
+      },
+      {
+        id: 'tp_rifles', random: true, title: '洋枪操典',
+        text: '几名洋员带着新式步枪来到营外，愿意教授线列射击，但要求用白银支付军饷。',
+        options: [
+          { label: '聘请教官，整练新军', result: '营中响起整齐的枪声，一支按照西式操典训练的部队初具规模。', effects: { res: { ic: -12, pay: 5 }, units: { elite: 1 }, mods: { atk: 0.05 } } },
+          { label: '只购枪械，自行仿造', result: '工匠拆解枪机，画出第一批可自行制造的零件图。', effects: { res: { ic: 16 }, mods: { icMult: 0.04 } } }
+        ]
+      },
+      {
+        id: 'tp_wudang', random: true, title: '武当剑约',
+        text: '武当山门前的古松无风自响，道长请来者共守一炉灵茶，谈论宗门是否该入世。',
+        options: [
+          { label: '请弟子下山助军', result: '一批年轻道士加入军中，以剑阵补足火器阵地的空隙。', effects: { res: { food: 5, qi: 3 }, units: { mystic: 1 }, mods: { def: 0.05 } } },
+          { label: '护住洞天，换取灵药', result: '宗门赠予灵药与符纸，军中伤病与疲惫明显减轻。', effects: { res: { food: 9, pay: 4, qi: 2 }, state: { morale: 4 } } }
+        ]
+      },
+      {
+        id: 'tp_women', random: true, title: '女营请战',
+        text: '女营将士请求承担一次独立任务，营中老兵担心她们经验不足。',
+        options: [
+          { label: '准其夜袭敌仓', result: '女营趁夜翻墙而入，烧毁敌军粮械后全身而退。', effects: { res: { food: 8, pay: 3 }, state: { morale: 5 }, mods: { atk: 0.04 } } },
+          { label: '留作城防预备队', result: '女营在城内演练守城与救护，成为防线最可靠的后备力量。', effects: { res: { mp: 7, food: 6 }, state: { legitimacy: 3 }, mods: { def: 0.04 } } }
+        ]
+      }
+    ]
+  };
+
   var HERO_SKILLS = {
     gongyunhe: { name: '游身八卦掌', desc: '下一次进攻攻击 +18%。', type: 'assault', cooldown: 3, cost: { qi: 2 }, value: 0.18 },
     tiebilu: { name: '半步崩山', desc: '为驻防地块附加 +16% 临时守备，持续至本月结束。', type: 'guard', cooldown: 3, cost: { qi: 2 }, value: 0.16 },
@@ -3528,7 +4683,47 @@ button:focus-visible,
     lianhuasheng: { name: '密宗金刚阵', desc: '为驻防地块附加 +22% 临时守备，持续至本月结束。', type: 'guard', cooldown: 3, cost: { qi: 3 }, value: 0.22 },
     lunqinling: { name: '高原战法', desc: '自身立即获得 50 点历练，可能突破境界。', type: 'breakthrough', cooldown: 4, cost: { qi: 2 }, xp: 50 },
     moyanchuo: { name: '苍狼号令', desc: '立即获得人力 +8、政治点 +3。', type: 'rally', cooldown: 3, cost: { qi: 2 }, grant: { mp: 8, pp: 3 } },
-    saman: { name: '通天风雪', desc: '立即获得灵气 +4、政治点 +4。', type: 'insight', cooldown: 3, cost: { qi: 2 }, grant: { qi: 4, pp: 4 } }
+    saman: { name: '通天风雪', desc: '立即获得灵气 +4、政治点 +4。', type: 'insight', cooldown: 3, cost: { qi: 2 }, grant: { qi: 4, pp: 4 } },
+    ch_xiangyu: { name: '霸王破军戟', desc: '下一次进攻攻击 +34%。', type: 'assault', cooldown: 4, cost: { qi: 3 }, value: 0.34 },
+    ch_yuji: { name: '虞姬回风剑', desc: '为驻防地块附加 +18% 临时守备，持续至本月结束。', type: 'guard', cooldown: 3, cost: { qi: 2 }, value: 0.18 },
+    ch_hanxin: { name: '背水奇阵', desc: '立即获得政治点 +6、人力 +6。', type: 'insight', cooldown: 3, cost: { qi: 2 }, grant: { pp: 6, mp: 6 } },
+    ch_zhangliang: { name: '黄石天书', desc: '立即获得灵气 +4、政治点 +5。', type: 'insight', cooldown: 3, cost: { qi: 2 }, grant: { qi: 4, pp: 5 } },
+    ch_tianrong: { name: '临淄死士', desc: '立即获得人力 +9、军饷 +4。', type: 'rally', cooldown: 3, cost: { qi: 2 }, grant: { mp: 9, pay: 4 } },
+    ch_luzhonglian: { name: '墨守孤城', desc: '为驻防地块附加 +20% 临时守备，持续至本月结束。', type: 'guard', cooldown: 3, cost: { qi: 3 }, value: 0.2 },
+    ch_zhaotuo: { name: '百越山林阵', desc: '破坏相邻敌军 1 个编制。', type: 'sabotage', cooldown: 3, cost: { qi: 2 } },
+    ch_moju: { name: '机关守城兽', desc: '为驻防地块附加 +22% 临时守备，持续至本月结束。', type: 'guard', cooldown: 4, cost: { qi: 3 }, value: 0.22 },
+    jk_zongze: { name: '东京铁壁', desc: '为驻防地块附加 +22% 临时守备，持续至本月结束。', type: 'guard', cooldown: 4, cost: { qi: 3 }, value: 0.22 },
+    jk_liuqi: { name: '八字军破阵', desc: '下一次进攻攻击 +22%。', type: 'assault', cooldown: 3, cost: { qi: 2 }, value: 0.22 },
+    jk_wuzhu: { name: '铁浮屠冲锋', desc: '下一次进攻攻击 +28%。', type: 'assault', cooldown: 4, cost: { qi: 3 }, value: 0.28 },
+    jk_loushi: { name: '白山奔袭', desc: '破坏相邻敌军 1 个编制。', type: 'sabotage', cooldown: 3, cost: { qi: 2 } },
+    jk_yuefei: { name: '沥泉枪', desc: '下一次进攻攻击 +32%。', type: 'assault', cooldown: 4, cost: { qi: 3 }, value: 0.32 },
+    jk_zhou: { name: '关中授艺', desc: '立即获得人力 +8、政治点 +3。', type: 'rally', cooldown: 3, cost: { qi: 2 }, grant: { mp: 8, pp: 3 } },
+    jk_tuoba: { name: '铁鹞连环阵', desc: '为驻防地块附加 +20% 临时守备，持续至本月结束。', type: 'guard', cooldown: 3, cost: { qi: 2 }, value: 0.2 },
+    jk_guoshi: { name: '贺兰密法', desc: '立即获得灵气 +4、政治点 +4。', type: 'insight', cooldown: 3, cost: { qi: 2 }, grant: { qi: 4, pp: 4 } },
+    sui_limi: { name: '瓦岗号令', desc: '立即获得人力 +9、政治点 +3。', type: 'rally', cooldown: 3, cost: { qi: 2 }, grant: { mp: 9, pp: 3 } },
+    sui_qinqiong: { name: '双锏破阵', desc: '下一次进攻攻击 +24%。', type: 'assault', cooldown: 3, cost: { qi: 2 }, value: 0.24 },
+    sui_liyuan: { name: '关陇世族', desc: '立即获得政治点 +6、工业 +12。', type: 'insight', cooldown: 3, cost: { qi: 2 }, grant: { pp: 6, ic: 12 } },
+    sui_lishimin: { name: '玄甲天策', desc: '下一次进攻攻击 +30%。', type: 'assault', cooldown: 4, cost: { qi: 3 }, value: 0.3 },
+    sui_doujiande: { name: '河北仁政', desc: '立即获得粮草 +10、军饷 +4。', type: 'rally', cooldown: 3, cost: { qi: 2 }, grant: { food: 10, pay: 4 } },
+    sui_chengyaojin: { name: '三板斧', desc: '下一次进攻攻击 +25%。', type: 'assault', cooldown: 3, cost: { qi: 2 }, value: 0.25 },
+    sui_wangshichong: { name: '僧兵护城', desc: '为驻防地块附加 +22% 临时守备，持续至本月结束。', type: 'guard', cooldown: 4, cost: { qi: 3 }, value: 0.22 },
+    sui_hongxiannv: { name: '红线盗符', desc: '破坏相邻敌军 1 个编制。', type: 'sabotage', cooldown: 2, cost: { qi: 2 } },
+    mm_sunchuanting: { name: '潼关死守', desc: '为驻防地块附加 +22% 临时守备，持续至本月结束。', type: 'guard', cooldown: 4, cost: { qi: 3 }, value: 0.22 },
+    mm_luxiangsheng: { name: '天雄血战', desc: '下一次进攻攻击 +26%。', type: 'assault', cooldown: 3, cost: { qi: 3 }, value: 0.26 },
+    mm_lizicheng: { name: '均田免赋', desc: '立即获得粮草 +12、人力 +8。', type: 'rally', cooldown: 3, cost: { qi: 2 }, grant: { food: 12, mp: 8 } },
+    mm_hongniangzi: { name: '红巾夜袭', desc: '破坏相邻敌军 1 个编制。', type: 'sabotage', cooldown: 2, cost: { qi: 2 } },
+    mm_hongtaiji: { name: '满洲八旗', desc: '立即获得人力 +8、政治点 +5。', type: 'insight', cooldown: 3, cost: { qi: 2 }, grant: { mp: 8, pp: 5 } },
+    mm_dorgun: { name: '铁骑入关', desc: '下一次进攻攻击 +32%。', type: 'assault', cooldown: 4, cost: { qi: 3 }, value: 0.32 },
+    mm_shikefa: { name: '扬州孤城', desc: '为驻防地块附加 +24% 临时守备，持续至本月结束。', type: 'guard', cooldown: 4, cost: { qi: 3 }, value: 0.24 },
+    mm_guyanwu: { name: '天下兴亡', desc: '立即获得政治点 +7、工业 +12。', type: 'insight', cooldown: 3, cost: { qi: 2 }, grant: { pp: 7, ic: 12 } },
+    tp_shidakai: { name: '翼王破阵', desc: '下一次进攻攻击 +28%。', type: 'assault', cooldown: 4, cost: { qi: 3 }, value: 0.28 },
+    tp_susanniang: { name: '女营飞刀', desc: '破坏相邻敌军 1 个编制。', type: 'sabotage', cooldown: 2, cost: { qi: 2 } },
+    xg_zengguofan: { name: '结硬寨', desc: '为驻防地块附加 +22% 临时守备，持续至本月结束。', type: 'guard', cooldown: 4, cost: { qi: 3 }, value: 0.22 },
+    xg_zuozongtang: { name: '楚军西征', desc: '下一次进攻攻击 +26%。', type: 'assault', cooldown: 3, cost: { qi: 3 }, value: 0.26 },
+    tw_wallace: { name: '洋枪齐射', desc: '下一次进攻攻击 +24%。', type: 'assault', cooldown: 3, cost: { qi: 2 }, value: 0.24 },
+    tw_gordon: { name: '常胜炮阵', desc: '破坏相邻敌军 1 个编制。', type: 'sabotage', cooldown: 3, cost: { qi: 3 } },
+    tm_xuanzhen: { name: '武当太极阵', desc: '为驻防地块附加 +24% 临时守备，持续至本月结束。', type: 'guard', cooldown: 4, cost: { qi: 3 }, value: 0.24 },
+    tm_tianshi: { name: '龙虎雷符', desc: '立即获得灵气 +5、政治点 +4。', type: 'insight', cooldown: 3, cost: { qi: 2 }, grant: { qi: 5, pp: 4 } }
   };
 
   var REGION_TRAITS = {
@@ -3573,6 +4768,76 @@ button:focus-visible,
       xiangyang: ['pass', 'rail'],
       yangzhou: ['trade', 'granary'],
       guangzhou: ['trade', 'factory']
+    },
+    chu_han: {
+      pengcheng: ['trade', 'granary'],
+      julu: ['pass', 'granary'],
+      hanzhong: ['pass', 'sect'],
+      xingyang: ['pass', 'granary'],
+      linzi: ['factory', 'sect'],
+      handan: ['factory', 'granary'],
+      panyu: ['sect', 'spirit'],
+      kuiji: ['trade', 'spirit'],
+      xianyang: ['trade', 'sect'],
+      luoyang: ['trade', 'rail'],
+      jiangling: ['granary', 'spirit'],
+      gaixia: ['pass', 'granary']
+    },
+    jingkang: {
+      bianjing: ['factory', 'trade'],
+      xiangzhou: ['granary'],
+      huining: ['pass', 'spirit'],
+      taiyuan: ['pass', 'sect'],
+      zhending: ['granary'],
+      xiangyang: ['sect', 'pass'],
+      linan: ['trade', 'factory'],
+      xingqing: ['spirit', 'pass'],
+      yanan: ['pass', 'granary'],
+      luoyang: ['trade', 'rail'],
+      zhuxianzhen: ['granary'],
+      huangtiandang: ['trade', 'rail']
+    },
+    sui_mo: {
+      wagang: ['granary', 'sect'],
+      liyang: ['granary', 'rail'],
+      changan: ['trade', 'sect'],
+      taiyuan: ['pass', 'factory'],
+      leshou: ['granary'],
+      youzhou: ['pass', 'spirit'],
+      luoyang: ['trade', 'sect'],
+      hulao: ['pass', 'factory'],
+      jiangdu: ['trade', 'rail'],
+      xiangyang: ['pass', 'granary'],
+      jiangling: ['granary', 'spirit'],
+      baling: ['spirit', 'granary']
+    },
+    mingmo: {
+      beijing: ['factory', 'trade'],
+      ningyuan: ['pass', 'factory'],
+      taiyuan: ['pass', 'factory'],
+      xian: ['pass', 'granary'],
+      kaifeng: ['granary', 'trade'],
+      shengjing: ['factory', 'spirit'],
+      monan: ['pass', 'spirit'],
+      nanjing: ['trade', 'granary'],
+      yangzhou: ['trade', 'granary'],
+      wuchang: ['rail', 'granary'],
+      shanhaiguan: ['pass', 'rail'],
+      chengdu: ['granary', 'sect']
+    },
+    taiping: {
+      tianjing: ['trade', 'factory'],
+      anchang: ['granary'],
+      jiujiang: ['pass', 'granary'],
+      changsha: ['granary', 'sect'],
+      wuchang: ['rail', 'trade'],
+      anqing: ['pass', 'granary'],
+      shanghai: ['factory', 'trade'],
+      guangzhou: ['trade', 'factory'],
+      wudang: ['sect', 'spirit'],
+      chengdu: ['granary', 'sect'],
+      yangzhou: ['trade', 'granary'],
+      guilin: ['pass', 'spirit']
     }
   };
 
@@ -3654,6 +4919,136 @@ button:focus-visible,
           { label: '以军阵代阵眼，广布剑修', result: '你把剑阵拆分为数座小型剑阵，交给各地军队掌握，剑修不再只是少数人的传承。', effects: { res: { qi: 4, mp: 6 }, mods: { atk: 0.04, def: 0.04 }, units: { elite: 1 } }, historyShift: 1 }
         ]
       }
+    },
+    chu_han: {
+      ch_pengcheng: {
+        id: 'ch_pengcheng_chain', chain: true, title: '彭城余波',
+        text: '彭城战后，诸侯使者在泗水边搭起盟帐。有人愿交出粮仓换一条生路，也有人请兵家宗师主持合纵，重画天下疆界。',
+        options: [
+          { label: '收拢诸侯，共尊盟主', result: '诸侯在盟书上按下印玺，彭城周边的小国开始向胜者输送粮草。', effects: { res: { food: 10, pp: 6 }, state: { legitimacy: 5 }, units: { main: 1 } }, historyShift: 1 },
+          { label: '以武力重整河山', result: '盟帐被推到一边，铁骑沿着泗水继续追击，天下诸侯第一次真正惧怕你的兵锋。', effects: { res: { pay: 5, qi: 2 }, state: { morale: 6 }, mods: { atk: 0.06 } }, historyShift: 2 }
+        ]
+      },
+      ch_xingyang: {
+        id: 'ch_xingyang_chain', chain: true, title: '黄石奇门',
+        text: '荥阳城外的黄石残篇忽然自行翻页，空白处浮出一条穿山越岭的粮道。军中玄士说，若沿此路布阵，可绕过鸿沟直抵敌后。',
+        options: [
+          { label: '沿古阵筑甬道，稳粮安军', result: '新粮道避开骑兵袭扰，粮车每夜都能安然抵达前线。', effects: { res: { food: 14, pay: 5 }, mods: { def: 0.05, qiFlat: 1 } }, historyShift: 1 },
+          { label: '借奇门潜军，奇袭后方', result: '一支玄士与铁骑沿山道无声东出，敌军后营骤起大火。', effects: { res: { qi: 4, pp: 5 }, units: { elite: 1 }, mods: { atk: 0.06 } }, historyShift: 2 }
+        ]
+      },
+      ch_gaixia: {
+        id: 'ch_gaixia_chain', chain: true, title: '乌江渡口',
+        text: '垓下硝烟未散，乌江渡口的船夫仍守在岸边。兵家宗师、诸侯使者与败军残部都在等待，历史将在这里写下最后一句。',
+        options: [
+          { label: '渡江收拢残部，另立基业', result: '船队离岸时，身后追兵只能望江兴叹。江东的粮仓与山林再次燃起复起的旗号。', effects: { res: { food: 10, mp: 8, qi: 2 }, state: { morale: 7 } }, historyShift: 2 },
+          { label: '止戈于江，接受天下归心', result: '你下令封存兵甲，诸侯与百姓终于迎来了久违的喘息。', effects: { res: { pp: 10, pay: 5 }, state: { legitimacy: 8, morale: 4 } }, historyShift: 1 }
+        ]
+      }
+    },
+    jingkang: {
+      jk_bianjing: {
+        id: 'jk_bianjing_chain', chain: true, title: '汴京夜火',
+        text: '金营后方的火光映红了半边天。武林义军从暗渠潜入，看见成排的火炮与火药车；城中却同时传来急报，外城一段墙垣已经塌陷。',
+        options: [
+          { label: '焚其火炮，解城头之急', result: '火药车连环炸开，金军攻城阵地在夜色中化为一片火海。', effects: { res: { pay: 5, qi: 3 }, units: { mystic: 1 }, mods: { def: 0.05 } }, historyShift: 2 },
+          { label: '先救百姓，护送其入内城', result: '义军背出老幼，城中哭声渐渐止住，守军也因此重新稳住阵脚。', effects: { res: { food: 8, mp: 6 }, state: { morale: 7, legitimacy: 4 } }, historyShift: 1 }
+        ]
+      },
+      jk_nandu: {
+        id: 'jk_nandu_chain', chain: true, title: '大江护驾',
+        text: '大江上大雾弥漫，金军快船追到江心。宗室船队只有几艘官船，岸上却有许多不肯离去的百姓与江湖义士。',
+        options: [
+          { label: '宗师登船护驾，先保社稷', result: '剑光在雾中连成一道白线，追兵船头纷纷断裂，朝廷的车驾终于渡过长江。', effects: { res: { pp: 8, qi: 3 }, state: { legitimacy: 6 }, mods: { def: 0.05 } }, historyShift: 2 },
+          { label: '分船载民，军与百姓同渡', result: '船队冒着箭雨往返数次，渡口百姓记住了这支不弃民的队伍。', effects: { res: { food: 10, mp: 8 }, state: { morale: 8 } }, historyShift: 1 }
+        ]
+      },
+      jk_huangtiandang: {
+        id: 'jk_huangtiandang_chain', chain: true, title: '金山擂鼓',
+        text: '黄天荡外，金山寺的晨钟刚刚响起。梁红玉披甲登台，武林船帮从芦苇深处推出一排蒙着湿牛皮的火船。',
+        options: [
+          { label: '擂鼓合击，封死江口', result: '战鼓压过炮声，火船顺流撞入敌阵，江面被浓烟与浪花吞没。', effects: { res: { food: 8, pay: 6 }, state: { morale: 7 }, units: { elite: 1 } }, historyShift: 1 },
+          { label: '请剑修断缆，活捉敌舰', result: '数道剑光掠过江面，敌舰铁索与船桨齐齐断裂，整支水师失去行动能力。', effects: { res: { qi: 4, pp: 7 }, units: { mystic: 1 }, mods: { atk: 0.05 } }, historyShift: 2 }
+        ]
+      }
+    },
+    sui_mo: {
+      sui_luokou: {
+        id: 'sui_luokou_chain', chain: true, title: '洛口开仓',
+        text: '洛口仓的仓门在晨雾中打开，仓城外的百姓排成长龙。门阀管事与义军将领各执一册账本，谁也不愿把粮仓交给对方。',
+        options: [
+          { label: '设仓司共管，按户给粮', result: '新设的仓司由义军、乡老与降吏共同执掌，粮仓没有再被豪强独占。', effects: { res: { food: 12, pp: 6 }, state: { morale: 6, legitimacy: 4 } }, historyShift: 1 },
+          { label: '尽取府库，先养精兵', result: '仓中粮米被迅速分发到各营，瓦岗军的战马与甲胄焕然一新。', effects: { res: { food: 8, pay: 6 }, units: { elite: 1 }, mods: { atk: 0.05 } }, historyShift: 2 }
+        ]
+      },
+      sui_hulao: {
+        id: 'sui_hulao_chain', chain: true, title: '虎牢破阵',
+        text: '虎牢关门的铁闩断成两截，关内佛塔上的铜铃却无风自响。守将退入内城，红线女留下的暗号在城墙下闪烁。',
+        options: [
+          { label: '穷追猛打，拿下洛阳', result: '大军沿关道直逼洛阳，郑国守军来不及重整，中原门户洞开。', effects: { res: { pay: 6, pp: 7 }, state: { morale: 7 }, mods: { atk: 0.04 } }, historyShift: 2 },
+          { label: '止兵安民，接收关城', result: '你命军士不得劫掠，商旅与农户很快重新出现在关道上。', effects: { res: { ic: 18, food: 10 }, state: { legitimacy: 5 } }, historyShift: 1 }
+        ]
+      },
+      sui_hebei: {
+        id: 'sui_hebei_chain', chain: true, title: '河北盟书',
+        text: '河北各郡的盟书送到帐前，墨迹未干。佛寺与门阀都希望保住旧日产业，流民却只问新朝能否分给他们一块田地。',
+        options: [
+          { label: '定租庸调，田赋一体', result: '新制把荒地分给流民，也承认寺田与世族的部分旧产，河北很快恢复秩序。', effects: { res: { food: 12, ic: 12 }, state: { morale: 6, corruption: -2 } }, historyShift: 1 },
+          { label: '以宗门镇脉，立新朝气象', result: '楼观道脉在太行布下镇脉阵，龙气沿河北平原缓缓升腾。', effects: { res: { qi: 5, pp: 5 }, mods: { qiFlat: 1, def: 0.04 } }, historyShift: 2 }
+        ]
+      }
+    },
+    mingmo: {
+      mm_beijing: {
+        id: 'mm_beijing_chain', chain: true, title: '煤山风雨',
+        text: '京城钟声在夜里响了三次，煤山方向雷雨交加。东林剑侠与边军将领同时请求入宫，要在天亮前决定朝廷的命运。',
+        options: [
+          { label: '开内库发饷，死守京城', result: '内库银锭被抬上城头，守军领到欠饷后爆发出久违的呼声。', effects: { res: { pay: 8, food: 8 }, state: { morale: 8, corruption: -3 }, mods: { def: 0.06 } }, historyShift: 1 },
+          { label: '护送太子出城，保留火种', result: '一队剑侠护着太子从水门离开，北京城的陷落不再意味着明朝彻底终结。', effects: { res: { pp: 8, qi: 3 }, state: { legitimacy: 6 }, units: { mystic: 1 } }, historyShift: 2 }
+        ]
+      },
+      mm_shanhaiguan: {
+        id: 'mm_shanhaiguan_chain', chain: true, title: '天下第一关',
+        text: '山海关上的大炮已经发红，关外八旗与关内大顺军同时派出使者。守军将士望着两面截然不同的旗帜，等待最后一道军令。',
+        options: [
+          { label: '联一方击另一方，先解近危', result: '关门外马队与关内步卒短暂并肩，敌军侧翼被撕开一道缺口，三方格局随之改写。', effects: { res: { food: 10, pay: 6, qi: 2 }, state: { legitimacy: 5 }, units: { elite: 1 } }, historyShift: 2 },
+          { label: '闭关自守，拒两方于门外', result: '关门封死，炮口同时指向内外。关城成为一块谁也无法轻易吞下的硬骨。', effects: { res: { ic: 16, food: 8 }, state: { morale: 6 }, mods: { def: 0.07 } }, historyShift: 1 }
+        ]
+      },
+      mm_nanjing: {
+        id: 'mm_nanjing_chain', chain: true, title: '秦淮剑盟',
+        text: '秦淮河上灯火未歇，东林士子与江湖掌门在船中会盟。有人请武林盟公开支持新朝，也有人主张把剑会改为民间学堂。',
+        options: [
+          { label: '剑盟入朝，整军抗敌', result: '各派高手接受朝廷旗号，江南的防线一夜之间多了无数双眼睛与快剑。', effects: { res: { pp: 8, qi: 3 }, units: { mystic: 1 }, mods: { def: 0.05 } }, historyShift: 2 },
+          { label: '兴办武学，藏兵于民', result: '武馆与书院合办讲武堂，江南百姓开始学习守城与救护。', effects: { res: { mp: 10, pp: 5 }, state: { morale: 7 }, mods: { mpMult: 0.04 } }, historyShift: 1 }
+        ]
+      }
+    },
+    taiping: {
+      tp_jintian: {
+        id: 'tp_jintian_chain', chain: true, title: '永安建制',
+        text: '队伍进入永安州城，诸王在旧衙门中商议官制与军纪。教门信众希望封王定都，乡勇则更关心下一站该向哪里进军。',
+        options: [
+          { label: '分封诸王，整章建制', result: '新的旗号与官制在永安颁布，队伍不再是流民，而是一支有组织的政权军。', effects: { res: { pp: 8, food: 8 }, state: { legitimacy: 6 } }, historyShift: 1 },
+          { label: '不停留，轻装北上', result: '大军在黎明前撤出永安，湘江水路已在眼前。', effects: { res: { mp: 8, pay: 5 }, state: { morale: 6 }, units: { elite: 1 } }, historyShift: 2 }
+        ]
+      },
+      tp_xiangjiang: {
+        id: 'tp_xiangjiang_chain', chain: true, title: '江上火攻',
+        text: '湘江两岸芦苇被夜风压弯，水师战船首尾相连。宗门弟子说江底灵脉正随潮水翻涌，可以借势推动火船。',
+        options: [
+          { label: '借灵脉起风，火船齐发', result: '江面忽然刮起逆风，火船像离弦之箭冲入敌阵，水师阵形彻底崩散。', effects: { res: { qi: 4, food: 8 }, units: { elite: 1 }, mods: { atk: 0.05 } }, historyShift: 2 },
+          { label: '收拢船户，组建江防', result: '沿岸船户被编入水营，熟悉水道的向导让粮船再也不会迷航。', effects: { res: { food: 12, pp: 5 }, mods: { def: 0.05 } }, historyShift: 1 }
+        ]
+      },
+      tp_tianjing: {
+        id: 'tp_tianjing_chain', chain: true, title: '天京破围',
+        text: '天京城外的炮声忽然稀疏下来，湘军与洋枪队的营地却接连起火。城中百姓提灯登上城墙，等待守军最后的决定。',
+        options: [
+          { label: '倾城出击，逐敌于江外', result: '城门齐开，守军与女营沿堤杀出，敌军围城阵地在晨光中土崩瓦解。', effects: { res: { pay: 6, mp: 8 }, state: { morale: 8 }, units: { elite: 1 } }, historyShift: 2 },
+          { label: '固城安民，重建仓廪', result: '你没有继续追击，而是修复被烧毁的街市与粮仓，天京重新恢复生气。', effects: { res: { food: 12, ic: 14 }, state: { legitimacy: 6, corruption: -3 } }, historyShift: 1 }
+        ]
+      }
     }
   };
 
@@ -3685,12 +5080,12 @@ button:focus-visible,
     });
   }
 
-  [REPUBLIC, THREE_KINGDOMS, TANG].forEach(enrichScenario);
+  [REPUBLIC, THREE_KINGDOMS, TANG, CHU_HAN, JINGKANG, SUI_MO, MINGMO, TAIPING].forEach(enrichScenario);
 
   window.GAME_DATA = {
     units: UNITS,
     branchNames: BRANCH_NAMES,
-    scenarios: [REPUBLIC, THREE_KINGDOMS, TANG]
+    scenarios: [REPUBLIC, THREE_KINGDOMS, TANG, CHU_HAN, JINGKANG, SUI_MO, MINGMO, TAIPING]
   };
 })();
 
@@ -3716,7 +5111,14 @@ button:focus-visible,
     ic: { label: '工业', icon: 'factory', color: '#d4a84b' },
     pp: { label: '政治点', icon: 'landmark', color: '#7fb1df' },
     mp: { label: '人力', icon: 'users', color: '#6fbf9c' },
-    qi: { label: '灵气', icon: 'sparkles', color: '#b497e0' }
+    qi: { label: '灵气', icon: 'sparkles', color: '#b497e0' },
+    food: { label: '粮草', icon: 'star', color: '#c8a15d' },
+    pay: { label: '军饷', icon: 'crown', color: '#d9b65e' }
+  };
+  var STATE_META = {
+    morale: { label: '民心', color: '#6fbf9c', good: 'high', note: '影响人力、工业与粮草收入' },
+    corruption: { label: '腐败', color: '#e37d73', good: 'low', note: '过高会侵蚀工业、政治点与正统性' },
+    legitimacy: { label: '正统性', color: '#d4a84b', good: 'high', note: '影响政治点、灵气与外交筹码' }
   };
   var BRANCH_META = {
     industry: { tag: '工', title: '经世 · 工业与人力', icon: 'factory' },
@@ -3762,6 +5164,46 @@ button:focus-visible,
       short: '低损失', atkMult: 0.88, winLossMult: 0.78, loseLossMult: 0.66
     }
   };
+  var SPY_MISSIONS = {
+    manual: {
+      id: 'manual', name: '偷取秘籍', desc: '窃取敌国武库与宗门秘卷，获得灵气、政治点与宗师历练。',
+      cost: { qi: 2, pp: 2 }, cooldown: 3
+    },
+    rail: {
+      id: 'rail', name: '破坏铁路', desc: '瘫痪敌方枢纽三个月，使其出击与城防受损。',
+      cost: { ic: 10, qi: 2 }, cooldown: 3
+    },
+    assassinate: {
+      id: 'assassinate', name: '刺杀军师', desc: '令敌方一名宗师负伤三个月，并削减其政治点。',
+      cost: { pp: 3, qi: 2 }, cooldown: 4
+    },
+    incite: {
+      id: 'incite', name: '策反守将', desc: '策动接壤敌军倒戈，将一块边境地块转归我方。',
+      cost: { food: 8, qi: 3 }, cooldown: 4
+    }
+  };
+  var INTERNAL_ACTIONS = {
+    relief: {
+      id: 'relief', name: '开仓赈济', desc: '安抚百姓，提升民心与正统性。',
+      cost: { food: 6 }, gain: { state: { morale: 10, legitimacy: 2 } }
+    },
+    payTroops: {
+      id: 'payTroops', name: '整军发饷', desc: '足额发饷，稳定军心并提振民心。',
+      cost: { pay: 6 }, gain: { state: { morale: 7, legitimacy: 1 } }
+    },
+    antiCorruption: {
+      id: 'antiCorruption', name: '整顿吏治', desc: '清查贪墨与空饷，压低腐败、提升正统性。',
+      cost: { pp: 3 }, gain: { state: { corruption: -11, legitimacy: 2 } }
+    },
+    proclaim: {
+      id: 'proclaim', name: '宣示正统', desc: '昭告天下，以礼法与功业强化政权名分。',
+      cost: { pp: 4, ic: 8 }, gain: { state: { legitimacy: 10, morale: 2 } }
+    },
+    requisition: {
+      id: 'requisition', name: '临时征粮', desc: '快速补充粮草，但会损耗民心并滋生腐败。',
+      cost: {}, gain: { res: { food: 12 }, state: { morale: -6, corruption: 2 } }
+    }
+  };
   var RANKS = {
     S: { title: '天可汗 · 史册之外', line: '你以一家之力横扫九州。史官落笔时手都在抖：这天下，怎么就这么姓了你的姓？' },
     A: { title: '一方霸主 · 问鼎在望', line: '你的名字已经和那些开国君主排在一起。只差一步，史书第一页就要换人写。' },
@@ -3774,6 +5216,8 @@ button:focus-visible,
     setupScenarioId: DATA.scenarios[0].id,
     setupFactionId: DATA.scenarios[0].factions[0].id,
     tab: 'focus',
+    stateView: 'internal',
+    diploTarget: null,
     selectedRegion: null,
     targetHeroId: null,
     battle: null,
@@ -3980,9 +5424,13 @@ button:focus-visible,
   function dateLabel(game) {
     var scn = game._scn;
     var total = scn.startMonth + (game.turn - 1);
-    var year = scn.year + Math.floor(total / 12);
     var month = (total % 12) + 1;
-    return year + '年' + month + '月';
+    if (scn.bc) {
+      var bcYear = Math.abs(scn.year) - Math.floor(total / 12);
+      if (bcYear <= 0) return '公元' + (1 - bcYear) + '年' + month + '月';
+      return '公元前' + bcYear + '年' + month + '月';
+    }
+    return (scn.year + Math.floor(total / 12)) + '年' + month + '月';
   }
 
   function describeEffects(scn, effects) {
@@ -3991,7 +5439,13 @@ button:focus-visible,
     if (effects.res) {
       Object.keys(effects.res).forEach(function (key) {
         var v = effects.res[key];
-        if (v) parts.push(RES_META[key].label + ' ' + signed(v));
+        if (v && RES_META[key]) parts.push(RES_META[key].label + ' ' + signed(v));
+      });
+    }
+    if (effects.state) {
+      Object.keys(effects.state).forEach(function (key) {
+        var v = effects.state[key];
+        if (v && STATE_META[key]) parts.push(STATE_META[key].label + ' ' + signed(v));
       });
     }
     if (effects.mods) {
@@ -4039,6 +5493,7 @@ button:focus-visible,
   function initGame(scenarioId, factionId) {
     var scn = getScenario(scenarioId);
     var fac = factionById(scn, factionId) || scn.factions[0];
+    var startState = scn.startState || {};
     var game = {
       _scn: scn,
       scenarioId: scn.id,
@@ -4069,15 +5524,35 @@ button:focus-visible,
     scn.factions.forEach(function (f) {
       var mods = { icMult: 0, mpMult: 0, atk: 0, def: 0, qiFlat: 0, ppFlat: 0 };
       Object.keys(f.mods || {}).forEach(function (k) { mods[k] = f.mods[k]; });
+      var diplomacy = {};
+      scn.factions.forEach(function (other) {
+        if (other.id === f.id) return;
+        diplomacy[other.id] = {
+          relation: 32,
+          alliance: false,
+          truce: 0,
+          giftTurn: 0,
+          aidTurn: 0
+        };
+      });
       game.factions[f.id] = {
         id: f.id,
         res: {
           ic: scn.startRes.ic,
           pp: scn.startRes.pp,
           mp: scn.startRes.mp,
-          qi: scn.startRes.qi
+          qi: scn.startRes.qi,
+          food: scn.startRes.food || 18,
+          pay: scn.startRes.pay || 14
+        },
+        state: {
+          morale: startState.morale || 68,
+          corruption: startState.corruption || 12,
+          legitimacy: startState.legitimacy || 58
         },
         mods: mods,
+        diplomacy: diplomacy,
+        stolenFrom: [],
         focus: { completed: [], active: null },
         assaultBonus: null,
         eliminated: false
@@ -4103,7 +5578,8 @@ button:focus-visible,
         units: normalizeUnits(r.units),
         fort: 0,
         guardBonus: 0,
-        guardTurns: 0
+        guardTurns: 0,
+        railDisabled: 0
       };
     });
 
@@ -4127,6 +5603,8 @@ button:focus-visible,
     var mp = 0;
     var qi = 0;
     var ppTrait = 0;
+    var granaries = 0;
+    var railHubs = 0;
     owned.forEach(function (rid) {
       var yieldData = regionDef(scn, rid).yield;
       var bonus = regionTraitYield(scn, rid);
@@ -4137,23 +5615,45 @@ button:focus-visible,
       mp += bonus.mp;
       qi += bonus.qi;
       ppTrait += bonus.pp;
+      var traits = regionDef(scn, rid).traits || [];
+      if (traits.indexOf('granary') !== -1) granaries += 1;
+      if (traits.indexOf('rail') !== -1) railHubs += 1;
     });
+    var morale = st.state ? st.state.morale : 68;
+    var corruption = st.state ? st.state.corruption : 12;
+    var legitimacy = st.state ? st.state.legitimacy : 58;
+    var moraleFactor = 0.86 + morale / 320;
+    var cleanFactor = 1 - corruption / 280;
+    var orderFactor = 0.9 + legitimacy / 520;
+    var units = totalFactionUnits(game, fid);
     return {
-      ic: Math.max(1, Math.round(ic * (1 + (st.mods.icMult || 0)))),
-      mp: Math.max(1, Math.round(mp * (1 + (st.mods.mpMult || 0)))),
-      qi: Math.max(0, qi + (st.mods.qiFlat || 0)),
-      pp: Math.max(0, 2 + (st.mods.ppFlat || 0) + ppTrait)
+      ic: Math.max(1, Math.round(ic * (1 + (st.mods.icMult || 0)) * moraleFactor * cleanFactor)),
+      mp: Math.max(1, Math.round(mp * (1 + (st.mods.mpMult || 0)) * moraleFactor)),
+      qi: Math.max(0, Math.round((qi + (st.mods.qiFlat || 0)) * orderFactor)),
+      pp: Math.max(0, Math.floor((2 + (st.mods.ppFlat || 0) + ppTrait) * orderFactor)),
+      food: Math.max(1, Math.round((mp * 0.58 + granaries * 1.4) * moraleFactor)),
+      pay: Math.max(1, Math.round((ic * 0.2 + railHubs * 0.8) * cleanFactor)),
+      upkeepFood: Math.ceil(units / 4),
+      upkeepPay: Math.ceil(units / 5)
     };
   }
 
   function payCost(res, cost) {
     res.ic -= cost.ic || 0;
+    res.pp -= cost.pp || 0;
     res.mp -= cost.mp || 0;
     res.qi -= cost.qi || 0;
+    res.food -= cost.food || 0;
+    res.pay -= cost.pay || 0;
   }
 
   function canAfford(res, cost) {
-    return res.ic >= (cost.ic || 0) && res.mp >= (cost.mp || 0) && res.qi >= (cost.qi || 0);
+    return res.ic >= (cost.ic || 0) &&
+      res.pp >= (cost.pp || 0) &&
+      res.mp >= (cost.mp || 0) &&
+      res.qi >= (cost.qi || 0) &&
+      (res.food || 0) >= (cost.food || 0) &&
+      (res.pay || 0) >= (cost.pay || 0);
   }
 
   function applyEffects(game, fid, effects) {
@@ -4166,8 +5666,16 @@ button:focus-visible,
       Object.keys(effects.res).forEach(function (key) {
         var v = effects.res[key];
         if (!v) return;
-        st.res[key] = Math.max(0, st.res[key] + v);
-        parts.push(RES_META[key].label + ' ' + signed(v));
+        st.res[key] = Math.max(0, (st.res[key] || 0) + v);
+        if (RES_META[key]) parts.push(RES_META[key].label + ' ' + signed(v));
+      });
+    }
+    if (effects.state) {
+      Object.keys(effects.state).forEach(function (key) {
+        var v = effects.state[key];
+        if (!v || !STATE_META[key]) return;
+        st.state[key] = clamp((st.state[key] || 0) + v, 0, 100);
+        parts.push(STATE_META[key].label + ' ' + signed(v));
       });
     }
     if (effects.mods) {
@@ -4191,6 +5699,379 @@ button:focus-visible,
       }
     }
     return parts;
+  }
+
+  function costText(cost) {
+    var parts = [];
+    Object.keys(cost || {}).forEach(function (key) {
+      if (!cost[key]) return;
+      parts.push((RES_META[key] ? RES_META[key].label : key) + ' ' + cost[key]);
+    });
+    return parts.join(' / ') || '无消耗';
+  }
+
+  function internalAction(actionId) {
+    if (!G || G.gameOver || G.activeEvent) return;
+    var action = INTERNAL_ACTIONS[actionId];
+    if (!action) return;
+    var st = G.factions[G.playerId];
+    if (!canAfford(st.res, action.cost || {})) {
+      showToast('资源不足：' + action.name + ' 需要 ' + costText(action.cost));
+      return;
+    }
+    payCost(st.res, action.cost || {});
+    var parts = applyEffects(G, G.playerId, action.gain || {});
+    log(G, 'sys', '内政「' + action.name + '」：' + (parts.join('，') || '政令已下达') + '。');
+    showToast(action.name + ' 已完成');
+    render();
+  }
+
+  function diploState(game, fid, otherId) {
+    var st = game.factions[fid];
+    if (!st || otherId === 'neutral' || !st.diplomacy) return null;
+    if (!st.diplomacy[otherId]) {
+      st.diplomacy[otherId] = {
+        relation: 32,
+        alliance: false,
+        truce: 0,
+        giftTurn: 0,
+        aidTurn: 0
+      };
+    }
+    return st.diplomacy[otherId];
+  }
+
+  function setRelation(game, a, b, value) {
+    var next = clamp(Math.round(value), 0, 100);
+    var da = diploState(game, a, b);
+    var db = diploState(game, b, a);
+    if (da) da.relation = next;
+    if (db) db.relation = next;
+  }
+
+  function changeRelation(game, a, b, delta) {
+    var da = diploState(game, a, b);
+    if (!da) return 0;
+    setRelation(game, a, b, da.relation + delta);
+    return da.relation;
+  }
+
+  function setDiploFlag(game, a, b, key, value) {
+    var da = diploState(game, a, b);
+    var db = diploState(game, b, a);
+    if (da) da[key] = value;
+    if (db) db[key] = value;
+  }
+
+  function isDiplomacySafe(game, a, b) {
+    if (!a || !b || a === 'neutral' || b === 'neutral' || a === b) return false;
+    var da = diploState(game, a, b);
+    var db = diploState(game, b, a);
+    return !!((da && (da.alliance || da.truce > 0)) || (db && (db.alliance || db.truce > 0)));
+  }
+
+  function validDiploTargets(scn) {
+    return scn.factions.filter(function (f) {
+      return f.id !== G.playerId && G.factions[f.id] && !G.factions[f.id].eliminated;
+    });
+  }
+
+  function ensureDiploTarget(scn) {
+    var targets = validDiploTargets(scn);
+    var found = targets.find(function (f) { return f.id === ui.diploTarget; });
+    if (!found && targets.length) {
+      ui.diploTarget = targets[0].id;
+      found = targets[0];
+    }
+    return found || null;
+  }
+
+  function diplomacyAction(actionId, targetId) {
+    if (!G || G.gameOver || G.activeEvent) return;
+    var scn = G._scn;
+    var target = factionById(scn, targetId);
+    var targetSt = target ? G.factions[targetId] : null;
+    if (!target || !targetSt || targetSt.eliminated) return;
+    var st = G.factions[G.playerId];
+    var rel = diploState(G, G.playerId, targetId);
+    if (!rel) return;
+    var changed = false;
+
+    if (actionId === 'gift') {
+      var giftCost = { ic: 12 };
+      if (rel.giftTurn === G.turn) {
+        showToast('本月已向该势力赠礼。');
+        return;
+      }
+      if (!canAfford(st.res, giftCost)) {
+        showToast('赠礼需要 ' + costText(giftCost));
+        return;
+      }
+      payCost(st.res, giftCost);
+      rel.giftTurn = G.turn;
+      var relation = changeRelation(G, G.playerId, targetId, 18);
+      log(G, 'sys', '向 ' + target.name + ' 赠礼（工业 -12），双方关系升至 ' + relation + '。');
+      showToast('双方关系改善至 ' + relation);
+      changed = true;
+    } else if (actionId === 'truce') {
+      var truceCost = { pp: 2 };
+      if (rel.alliance) {
+        showToast('双方已是同盟，无需另订互不侵犯。');
+        return;
+      }
+      if (rel.relation < 45) {
+        showToast('关系达到 45 后才能签订互不侵犯。');
+        return;
+      }
+      if (!canAfford(st.res, truceCost)) {
+        showToast('缔约需要 ' + costText(truceCost));
+        return;
+      }
+      payCost(st.res, truceCost);
+      setDiploFlag(G, G.playerId, targetId, 'truce', 5);
+      changeRelation(G, G.playerId, targetId, 5);
+      log(G, 'sys', '与 ' + target.name + ' 签订互不侵犯条约，有效期 5 个月（政治点 -2）。');
+      showToast('互不侵犯条约生效 5 个月');
+      changed = true;
+    } else if (actionId === 'alliance') {
+      var allianceCost = { pp: 4, ic: 6 };
+      if (rel.alliance) {
+        showToast('双方已结为同盟。');
+        return;
+      }
+      if (rel.relation < 65) {
+        showToast('关系达到 65 后才能缔结同盟。');
+        return;
+      }
+      if (!canAfford(st.res, allianceCost)) {
+        showToast('缔盟需要 ' + costText(allianceCost));
+        return;
+      }
+      payCost(st.res, allianceCost);
+      setDiploFlag(G, G.playerId, targetId, 'alliance', true);
+      setDiploFlag(G, G.playerId, targetId, 'truce', 0);
+      changeRelation(G, G.playerId, targetId, 8);
+      log(G, 'sys', '与 ' + target.name + ' 缔结同盟，双方不得互相进攻（政治点 -4，工业 -6）。');
+      showToast('同盟已缔结：' + target.name);
+      changed = true;
+    } else if (actionId === 'aid') {
+      if (!rel.alliance) {
+        showToast('只有同盟可以请求援军与物资。');
+        return;
+      }
+      if (rel.aidTurn && G.turn - rel.aidTurn < 4) {
+        showToast('该盟友正在筹备上一轮援助，4 个月后才能再次求援。');
+        return;
+      }
+      var transferIc = Math.min(14, Math.max(0, Math.floor(targetSt.res.ic * 0.25)));
+      var transferMp = Math.min(4, Math.max(0, Math.floor(targetSt.res.mp * 0.25)));
+      var transferQi = Math.min(2, Math.max(0, Math.floor(targetSt.res.qi * 0.25)));
+      if (transferIc + transferMp + transferQi <= 0) {
+        showToast(target.name + ' 已无余力提供援助。');
+        return;
+      }
+      targetSt.res.ic -= transferIc;
+      targetSt.res.mp -= transferMp;
+      targetSt.res.qi -= transferQi;
+      st.res.ic += transferIc;
+      st.res.mp += transferMp;
+      st.res.qi += transferQi;
+      rel.aidTurn = G.turn;
+      changeRelation(G, G.playerId, targetId, -5);
+      log(G, 'sys', target.name + ' 提供援助：工业 +' + transferIc + '、人力 +' + transferMp + '、灵气 +' + transferQi + '。');
+      showToast('已获得 ' + target.name + ' 援助');
+      changed = true;
+    } else if (actionId === 'cede') {
+      var rid = ui.selectedRegion;
+      var reg = rid ? G.regions[rid] : null;
+      var rdef = rid ? regionDef(scn, rid) : null;
+      var playerFaction = factionById(scn, G.playerId);
+      if (!reg || !rdef || reg.owner !== G.playerId) {
+        showToast('请先在地图上选中一块己方地块。');
+        return;
+      }
+      if (ownedRegionIds(G, G.playerId).length <= 1) {
+        showToast('不能割让最后一块领土。');
+        return;
+      }
+      if (playerFaction && playerFaction.capital === rid) {
+        showToast('首都不可割让。');
+        return;
+      }
+      reg.owner = targetId;
+      reg.fort = 0;
+      reg.guardBonus = 0;
+      reg.guardTurns = 0;
+      reg.railDisabled = 0;
+      reg.units = normalizeUnits(reg.units);
+      Object.keys(G.heroes).forEach(function (hid) {
+        var h = G.heroes[hid];
+        if (h.alive && h.factionId === G.playerId && h.assigned === rid) {
+          h.assigned = preferredOwnedRegion(G, G.playerId);
+          h.wounded = Math.max(h.wounded || 0, 1);
+        }
+      });
+      setDiploFlag(G, G.playerId, targetId, 'alliance', true);
+      setDiploFlag(G, G.playerId, targetId, 'truce', 0);
+      setRelation(G, G.playerId, targetId, 78);
+      st.state.legitimacy = clamp(st.state.legitimacy - 5, 0, 100);
+      ui.selectedRegion = preferredOwnedRegion(G, G.playerId);
+      log(G, 'sys', '将 ' + rdef.name + ' 割让给 ' + target.name + '，换取同盟与支持（正统性 -5）。');
+      showToast('已割让 ' + rdef.name + ' 并缔结同盟');
+      checkImmediateEnd(G);
+      changed = true;
+    }
+
+    if (changed) render();
+  }
+
+  function spyTargetRegion(game, missionId, targetId) {
+    var scn = game._scn;
+    var owned = ownedRegionIds(game, targetId);
+    if (missionId === 'incite') {
+      var borders = [];
+      owned.forEach(function (rid) {
+        var touches = neighbors(scn, rid).some(function (nid) {
+          return game.regions[nid].owner === game.playerId;
+        });
+        if (touches) borders.push(rid);
+      });
+      borders.sort(function (a, b) {
+        return totalUnits(game.regions[a].units) - totalUnits(game.regions[b].units);
+      });
+      return borders[0] || null;
+    }
+    if (missionId === 'rail') {
+      var rails = owned.filter(function (rid) {
+        return (regionDef(scn, rid).traits || []).indexOf('rail') !== -1;
+      });
+      return rails[0] || null;
+    }
+    owned.sort(function (a, b) {
+      return totalUnits(game.regions[b].units) - totalUnits(game.regions[a].units);
+    });
+    return owned[0] || null;
+  }
+
+  function spyMissionInspect(game, heroId, missionId, targetId) {
+    var mission = SPY_MISSIONS[missionId];
+    var h = game.heroes[heroId];
+    var targetSt = game.factions[targetId];
+    if (!mission) return { ok: false, reason: '未知密令' };
+    if (!h || !h.alive || h.factionId !== game.playerId) return { ok: false, reason: '宗师不可用' };
+    if (h.wounded > 0) return { ok: false, reason: '养伤中' };
+    if (h.cooldown > 0) return { ok: false, reason: '休整 ' + h.cooldown + ' 月' };
+    if (!targetSt || targetSt.eliminated) return { ok: false, reason: '目标已出局' };
+    if (!canAfford(game.factions[game.playerId].res, mission.cost)) {
+      return { ok: false, reason: '资源不足' };
+    }
+    var regionId = spyTargetRegion(game, missionId, targetId);
+    if (!regionId && missionId !== 'assassinate' && missionId !== 'manual') {
+      return { ok: false, reason: missionId === 'incite' ? '无接壤敌境' : '无可破坏枢纽' };
+    }
+    if (missionId === 'assassinate') {
+      var hasHero = Object.keys(game.heroes).some(function (hid) {
+        var other = game.heroes[hid];
+        return other.alive && other.factionId === targetId && other.wounded <= 0;
+      });
+      if (!hasHero) return { ok: false, reason: '敌方已无宗师' };
+    }
+    return { ok: true, reason: '', mission: mission, state: h, target: targetSt, regionId: regionId };
+  }
+
+  function dispatchSpy(heroId, missionId, targetId) {
+    if (!G || G.gameOver || G.activeEvent) return;
+    var info = spyMissionInspect(G, heroId, missionId, targetId);
+    if (!info.ok) {
+      showToast(info.reason || '密令不可用');
+      return;
+    }
+    var scn = G._scn;
+    var st = G.factions[G.playerId];
+    var targetSt = info.target;
+    var targetDef = factionById(scn, targetId);
+    var hdef = heroDef(scn, heroId);
+    var mission = info.mission;
+    payCost(st.res, mission.cost);
+    var parts = [];
+
+    if (missionId === 'manual') {
+      var firstSteal = targetSt.stolenFrom.indexOf(G.playerId) === -1;
+      targetSt.stolenFrom.push(G.playerId);
+      if (firstSteal && st.mods.qiFlat < 3) {
+        st.mods.qiFlat = (st.mods.qiFlat || 0) + 1;
+        parts.push('灵气/月永久 +1');
+      }
+      st.res.qi += 3;
+      st.res.pp += 4;
+      parts.push('灵气 +3，政治点 +4');
+      awardHeroXp(G, heroId, 35, true);
+      changeRelation(G, G.playerId, targetId, -18);
+    } else if (missionId === 'rail') {
+      var railReg = G.regions[info.regionId];
+      railReg.railDisabled = Math.max(railReg.railDisabled || 0, 3);
+      railReg.fort = Math.max(0, (railReg.fort || 0) - 1);
+      var railName = regionName(scn, info.regionId);
+      parts.push(railName + ' 铁路瘫痪 3 月、工事 -1');
+      changeRelation(G, G.playerId, targetId, -22);
+      awardHeroXp(G, heroId, 36, true);
+    } else if (missionId === 'assassinate') {
+      var victimId = Object.keys(G.heroes).find(function (hid) {
+        var other = G.heroes[hid];
+        return other.alive && other.factionId === targetId && other.wounded <= 0;
+      });
+      if (victimId) {
+        var victim = G.heroes[victimId];
+        var victimDef = heroDef(scn, victimId);
+        targetSt.res.pp = Math.max(0, targetSt.res.pp - 4);
+        victim.wounded = Math.max(victim.wounded || 0, 3);
+        if (victim.assigned) {
+          Object.keys(G.heroes).forEach(function (hid) {
+            var allyHero = G.heroes[hid];
+            if (hid !== victimId && allyHero.alive && allyHero.factionId === targetId && allyHero.assigned === victim.assigned) {
+              allyHero.cooldown = Math.max(allyHero.cooldown || 0, 2);
+            }
+          });
+        }
+        parts.push((victimDef ? victimDef.name : '敌方宗师') + ' 负伤 3 月，政治点 -4');
+      }
+      changeRelation(G, G.playerId, targetId, -28);
+      awardHeroXp(G, heroId, 42, true);
+    } else if (missionId === 'incite') {
+      var regionId = info.regionId;
+      var defected = G.regions[regionId];
+      var defectedName = regionName(scn, regionId);
+      Object.keys(G.heroes).forEach(function (hid) {
+        var other = G.heroes[hid];
+        if (other.alive && other.factionId === targetId && other.assigned === regionId) {
+          other.assigned = preferredOwnedRegion(G, targetId);
+          other.wounded = Math.max(other.wounded || 0, 2);
+        }
+      });
+      defected.owner = G.playerId;
+      defected.fort = Math.max(0, (defected.fort || 0) - 1);
+      defected.guardBonus = 0;
+      defected.guardTurns = 0;
+      defected.railDisabled = 0;
+      defected.units = normalizeUnits(defected.units);
+      TYPES.forEach(function (type) {
+        defected.units[type] = Math.min(defected.units[type], type === 'main' ? 2 : 1);
+      });
+      if (totalUnits(defected.units) === 0) defected.units.main = 1;
+      parts.push(defectedName + ' 守军倒戈，地块转归我方');
+      changeRelation(G, G.playerId, targetId, -35);
+      handleElimination(G, targetId);
+      if (!G.regions[ui.selectedRegion] || G.regions[ui.selectedRegion].owner !== G.playerId) {
+        ui.selectedRegion = regionId;
+      }
+      awardHeroXp(G, heroId, 55, true);
+      checkImmediateEnd(G);
+    }
+
+    info.state.cooldown = mission.cooldown;
+    log(G, 'event', '【密探】' + (hdef ? hdef.name : '宗师') + ' 对 ' + targetDef.name + ' 执行「' + mission.name + '」：' + parts.join('，') + '。');
+    showToast(hdef ? hdef.name + ' 完成密令：' + mission.name : '密令完成');
+    render();
   }
 
   function advanceFocus(game, fid) {
@@ -4885,15 +6766,46 @@ button:focus-visible,
       var st = game.factions[f.id];
       if (st.eliminated) return;
       var inc = calcIncome(game, f.id);
+      var shortages = [];
       st.res.ic += inc.ic;
       st.res.pp += inc.pp;
       st.res.mp += inc.mp;
       st.res.qi += inc.qi;
+      var foodBefore = st.res.food || 0;
+      var payBefore = st.res.pay || 0;
+      var foodNet = inc.food - inc.upkeepFood;
+      var payNet = inc.pay - inc.upkeepPay;
+      st.res.food = Math.max(0, foodBefore + foodNet);
+      st.res.pay = Math.max(0, payBefore + payNet);
+      st.state.corruption = clamp(st.state.corruption + 1, 0, 100);
+      var foodShort = foodBefore + inc.food < inc.upkeepFood;
+      var payShort = payBefore + inc.pay < inc.upkeepPay;
+      if (foodShort) {
+        st.state.morale = clamp(st.state.morale - 4, 0, 100);
+        shortages.push('粮草不济，民心 -4');
+      }
+      if (payShort) {
+        st.state.morale = clamp(st.state.morale - 3, 0, 100);
+        st.state.corruption = clamp(st.state.corruption + 2, 0, 100);
+        shortages.push('军饷短缺，民心 -3、腐败 +2');
+      }
+      if (st.state.corruption >= 55) {
+        st.state.legitimacy = clamp(st.state.legitimacy - 1, 0, 100);
+      }
+      if (st.state.morale <= 30) {
+        st.state.legitimacy = clamp(st.state.legitimacy - 1, 0, 100);
+      }
+      inc.foodNet = foodNet;
+      inc.payNet = payNet;
+      inc.shortages = shortages;
       if (f.id === game.playerId) playerIncome = inc;
       advanceFocus(game, f.id);
       if (f.id !== game.playerId) autoPickFocus(game, f.id);
     });
-    return playerIncome || { ic: 0, mp: 0, qi: 0, pp: 0 };
+    return playerIncome || {
+      ic: 0, mp: 0, qi: 0, pp: 0, food: 0, pay: 0,
+      upkeepFood: 0, upkeepPay: 0, foodNet: 0, payNet: 0, shortages: []
+    };
   }
 
   function triggerEventIfAny(game) {
@@ -4978,7 +6890,9 @@ button:focus-visible,
     }
     G.turn += 1;
     var inc = collectIncome(G);
-    log(G, 'sys', dateLabel(G) + '月入：工业 +' + inc.ic + '、人力 +' + inc.mp + '、灵气 +' + inc.qi + '、政治点 +' + inc.pp + '。');
+    log(G, 'sys', dateLabel(G) + '月入：工业 +' + inc.ic + '、人力 +' + inc.mp + '、灵气 +' + inc.qi + '、政治点 +' + inc.pp +
+      '、粮草 ' + signed(inc.foodNet) + '（维护 ' + inc.upkeepFood + '）、军饷 ' + signed(inc.payNet) + '（维护 ' + inc.upkeepPay + '）。');
+    if (inc.shortages && inc.shortages.length) log(G, 'loss', '月度结算：' + inc.shortages.join('；') + '。');
     if (!triggerEventIfAny(G)) {
       runAIPhase(G);
       afterAIPhase(G);
@@ -4996,12 +6910,23 @@ button:focus-visible,
     });
     Object.keys(game.regions).forEach(function (rid) {
       var reg = game.regions[rid];
-      if (!reg || reg.guardTurns <= 0) return;
-      reg.guardTurns -= 1;
-      if (reg.guardTurns <= 0) {
-        reg.guardTurns = 0;
-        reg.guardBonus = 0;
+      if (!reg) return;
+      if (reg.railDisabled > 0) reg.railDisabled -= 1;
+      if (reg.guardTurns > 0) {
+        reg.guardTurns -= 1;
+        if (reg.guardTurns <= 0) {
+          reg.guardTurns = 0;
+          reg.guardBonus = 0;
+        }
       }
+    });
+    Object.keys(game.factions).forEach(function (fid) {
+      var st = game.factions[fid];
+      if (!st || !st.diplomacy) return;
+      Object.keys(st.diplomacy).forEach(function (otherId) {
+        var rel = st.diplomacy[otherId];
+        if (rel && rel.truce > 0) rel.truce -= 1;
+      });
     });
     if (ui.selectedRegion && game.regions[ui.selectedRegion] && game.regions[ui.selectedRegion].owner !== game.playerId) {
       var pref = preferredOwnedRegion(game, game.playerId);
@@ -5097,6 +7022,7 @@ button:focus-visible,
       sources.forEach(function (srcId) {
         neighbors(scn, srcId).forEach(function (targetId) {
           if (game.regions[targetId].owner === fid) return;
+          if (isDiplomacySafe(game, fid, game.regions[targetId].owner)) return;
           var odds = battleOdds(game, fid, srcId, targetId);
           var threshold = game.regions[targetId].owner === 'neutral' ? 0.56 : 0.61;
           if (odds.p < threshold) return;
@@ -5128,9 +7054,10 @@ button:focus-visible,
     payCost(st.res, cost);
     G.regions[destId].units[typeId] += 1;
     var costParts = [];
-    if (cost.ic) costParts.push('工业 -' + cost.ic);
-    if (cost.mp) costParts.push('人力 -' + cost.mp);
-    if (cost.qi) costParts.push('灵气 -' + cost.qi);
+    Object.keys(cost).forEach(function (key) {
+      if (!cost[key]) return;
+      costParts.push((RES_META[key] ? RES_META[key].label : key) + ' -' + cost[key]);
+    });
     log(G, 'sys', '在 ' + regionName(scn, destId) + ' 征召 ' + scn.units[typeId].name + ' ×1（' + costParts.join('，') + '）。');
     showToast(scn.units[typeId].name + ' 已部署至 ' + regionName(scn, destId));
     render();
@@ -5402,7 +7329,7 @@ button:focus-visible,
     neighbors(scn, selectedId).forEach(function (nid) {
       var target = game.regions[nid];
       if (target.owner === game.playerId) out.moveable.push(nid);
-      else out.attackable.push(nid);
+      else if (!isDiplomacySafe(game, game.playerId, target.owner)) out.attackable.push(nid);
     });
     return out;
   }
@@ -5490,6 +7417,7 @@ button:focus-visible,
       { id: 'focus', label: '国策', icon: 'scroll' },
       { id: 'military', label: '军务', icon: 'swords' },
       { id: 'heroes', label: '武将', icon: 'sparkles' },
+      { id: 'state', label: '内政', icon: 'crown' },
       { id: 'world', label: '天下', icon: 'landmark' }
     ].map(function (t) {
       var badge = '';
@@ -5501,6 +7429,7 @@ button:focus-visible,
     if (ui.tab === 'focus') sideBody = renderFocusTab(scn);
     else if (ui.tab === 'military') sideBody = renderMilitaryTab(scn);
     else if (ui.tab === 'heroes') sideBody = renderHeroesTab(scn);
+    else if (ui.tab === 'state') sideBody = renderStateTab(scn);
     else sideBody = renderWorldTab(scn);
 
     var sideFoot = '<div class="side-foot"><span>' + (G.turn >= G.maxTurns ? '最后一回合，点击「结束战局」结算。' : '推进一月后，各势力将行动并结算收入。') + '</span></div>';
@@ -5564,6 +7493,9 @@ button:focus-visible,
       statusBits.push('<span class="supply-warning">' + (owner === G.playerId ? '补给中断' : '敌军补给中断') + ' · 攻守 -18%</span>');
     }
     statusBits.push('<span class="trait-chip fort-chip">工事 Lv.' + fortLevel + '/3 · 防御 +' + (fortLevel * 12) + '%</span>');
+    if (reg.railDisabled > 0) {
+      statusBits.push('<span class="trait-chip status-wound">铁路瘫痪 ' + reg.railDisabled + ' 月</span>');
+    }
     if (guardBonus > 0) {
       statusBits.push('<span class="trait-chip guard-chip">临时守备 +' + Math.round(guardBonus * 100) + '%</span>');
     }
@@ -5603,7 +7535,10 @@ button:focus-visible,
         }
       }
     } else {
-      hint = '这是' + ownerName + '的地块。先选择相邻的己方地块，再点击此处发起进攻。';
+      var enemyRel = owner === 'neutral' ? null : diploState(G, G.playerId, owner);
+      hint = enemyRel && (enemyRel.alliance || enemyRel.truce > 0)
+        ? '这是' + ownerName + '的地块，当前受' + (enemyRel.alliance ? '同盟' : '互不侵犯条约') + '保护，不能进攻。'
+        : '这是' + ownerName + '的地块。先选择相邻的己方地块，再点击此处发起进攻。';
     }
 
     return '<div class="region-strip">' +
@@ -5685,9 +7620,11 @@ button:focus-visible,
       var cost = base.cost;
       var affordable = canAfford(st.res, cost) && !!destId;
       var costChips = '';
-      if (cost.ic) costChips += '<span class="cost-chip ' + (st.res.ic < cost.ic ? 'lack' : '') + '">' + icon('factory', 'icon-sm') + cost.ic + '</span>';
-      if (cost.mp) costChips += '<span class="cost-chip ' + (st.res.mp < cost.mp ? 'lack' : '') + '">' + icon('users', 'icon-sm') + cost.mp + '</span>';
-      if (cost.qi) costChips += '<span class="cost-chip ' + (st.res.qi < cost.qi ? 'lack' : '') + '">' + icon('sparkles', 'icon-sm') + cost.qi + '</span>';
+      Object.keys(cost).forEach(function (key) {
+        var amount = cost[key] || 0;
+        if (!amount || !RES_META[key]) return;
+        costChips += '<span class="cost-chip ' + ((st.res[key] || 0) < amount ? 'lack' : '') + '">' + icon(RES_META[key].icon, 'icon-sm') + amount + '</span>';
+      });
       return '<div class="unit-card">' +
         '<div class="uc-icon" style="color:' + UNIT_COLORS[type] + '">' + icon(base.icon, 'icon-lg') + '</div>' +
         '<div class="uc-main">' +
@@ -5764,6 +7701,146 @@ button:focus-visible,
     return '<p class="focus-empty" style="margin-bottom:10px">宗师随驻防地块参战并积累历练，每提升一重境界，攻守加成再增 3%。绝学需消耗灵气，施放或战败负伤后会进入冷却与养伤；每位宗师同一时间只能驻防一处。</p>' + cards;
   }
 
+  function relationLabel(relation) {
+    if (relation.alliance) return '同盟';
+    if (relation.truce > 0) return '互不侵犯 ' + relation.truce + ' 月';
+    if (relation.relation >= 65) return '友好';
+    if (relation.relation >= 45) return '可缔约';
+    if (relation.relation >= 25) return '中立';
+    return '敌视';
+  }
+
+  function renderDiploTargetBar(scn, targets, selectedId) {
+    return '<div class="state-target-bar">' + targets.map(function (f) {
+      return '<button type="button" class="state-target ' + (f.id === selectedId ? 'active' : '') + '" data-diplo-target="' + f.id + '">' +
+        '<span class="standing-dot" style="--fc:' + f.color + '"></span>' + f.name +
+      '</button>';
+    }).join('') + '</div>';
+  }
+
+  function renderStateTab(scn) {
+    var st = G.factions[G.playerId];
+    var fdef = factionById(scn, G.playerId);
+    var income = calcIncome(G, G.playerId);
+    var view = ui.stateView || 'internal';
+    var viewTabs = [
+      { id: 'internal', label: '内政' },
+      { id: 'diplomacy', label: '外交' },
+      { id: 'spy', label: '密探' }
+    ].map(function (item) {
+      return '<button type="button" class="state-subtab ' + (view === item.id ? 'active' : '') + '" data-state-view="' + item.id + '">' + item.label + '</button>';
+    }).join('');
+
+    var statusCards =
+      '<div class="state-grid">' +
+        '<div class="state-metric"><span class="sm-label">民心</span><strong style="color:#79c9a7">' + st.state.morale + '</strong><div class="state-bar"><span style="width:' + st.state.morale + '%;background:#6fbf9c"></span></div><small>影响人力、工业与粮草</small></div>' +
+        '<div class="state-metric"><span class="sm-label">腐败</span><strong style="color:#ea9188">' + st.state.corruption + '</strong><div class="state-bar"><span style="width:' + st.state.corruption + '%;background:#d9685d"></span></div><small>每月 +1，侵蚀收入</small></div>' +
+        '<div class="state-metric"><span class="sm-label">正统性</span><strong style="color:#e1bd6c">' + st.state.legitimacy + '</strong><div class="state-bar"><span style="width:' + st.state.legitimacy + '%;background:#d4a84b"></span></div><small>影响政治点、灵气与外交</small></div>' +
+        '<div class="state-metric"><span class="sm-label">粮草</span><strong>' + st.res.food + '</strong><small>月入 +' + income.food + ' / 维护 ' + income.upkeepFood + '</small></div>' +
+        '<div class="state-metric"><span class="sm-label">军饷</span><strong>' + st.res.pay + '</strong><small>月入 +' + income.pay + ' / 维护 ' + income.upkeepPay + '</small></div>' +
+        '<div class="state-metric"><span class="sm-label">月度净额</span><strong style="font-size:15px">粮 ' + signed(income.food - income.upkeepFood) + ' · 饷 ' + signed(income.pay - income.upkeepPay) + '</strong><small>短缺会损伤民心与政权</small></div>' +
+      '</div>';
+
+    var body = '';
+    if (view === 'internal') {
+      body = '<div class="state-section-head"><strong>施政</strong><span>每次施政立即结算</span></div>' +
+        '<div class="state-action-list">' + Object.keys(INTERNAL_ACTIONS).map(function (id) {
+          var action = INTERNAL_ACTIONS[id];
+          var affordable = canAfford(st.res, action.cost || {});
+          var effectText = describeEffects(scn, action.gain || {}).join(' · ');
+          return '<div class="state-action-card">' +
+            '<div class="sac-main"><div class="sac-title">' + action.name + '</div><p>' + action.desc + '</p><span class="sac-gain">' + effectText + '</span></div>' +
+            '<div class="sac-side"><span class="sac-cost">' + costText(action.cost) + '</span>' +
+              '<button type="button" class="btn btn-sm ' + (affordable ? 'btn-gold' : '') + '" data-internal-action="' + id + '"' + (affordable ? '' : ' disabled') + '>' +
+                (affordable ? '执行' : '不足') +
+              '</button></div>' +
+          '</div>';
+        }).join('') + '</div>' +
+        '<p class="state-note">粮草与军饷每月扣除部队维护；不足时民心下降，军饷短缺还会滋生腐败。</p>';
+    } else if (view === 'diplomacy') {
+      var targets = validDiploTargets(scn);
+      var target = ensureDiploTarget(scn);
+      if (!target) {
+        body = '<p class="focus-empty">当前已无其他可交涉势力。</p>';
+      } else {
+        var rel = diploState(G, G.playerId, target.id);
+        var selectedDef = ui.selectedRegion ? regionDef(scn, ui.selectedRegion) : null;
+        var selectedReg = ui.selectedRegion ? G.regions[ui.selectedRegion] : null;
+        var cedeReady = selectedDef && selectedReg && selectedReg.owner === G.playerId &&
+          selectedDef.id !== fdef.capital && ownedRegionIds(G, G.playerId).length > 1;
+        var actions = [
+          { id: 'gift', name: '赠礼', note: '关系 +18，每目标每月一次', cost: { ic: 12 } },
+          { id: 'truce', name: '互不侵犯', note: '需关系 45，持续 5 个月', cost: { pp: 2 } },
+          { id: 'alliance', name: '缔结同盟', note: '需关系 65，双方不得互攻', cost: { pp: 4, ic: 6 } },
+          { id: 'aid', name: '请求援助', note: '仅盟友，每 4 个月一次', cost: {} },
+          { id: 'cede', name: '割地求盟', note: cedeReady ? '割让已选地块 ' + selectedDef.name : '先选中非首都己方地块', cost: {} }
+        ];
+        body =
+          '<div class="state-section-head"><strong>外交对象</strong><span>选择目标后执行交涉</span></div>' +
+          renderDiploTargetBar(scn, targets, target.id) +
+          '<div class="diplo-card">' +
+            '<div class="diplo-head"><div><strong>' + target.name + '</strong><span>' + target.leader + ' · ' + target.bonus + '</span></div>' +
+              '<span class="diplo-status ' + (rel.alliance ? 'is-alliance' : (rel.truce ? 'is-truce' : '')) + '">' + relationLabel(rel) + '</span></div>' +
+            '<div class="diplo-rel-row"><span>关系</span><strong>' + rel.relation + ' / 100</strong></div>' +
+            '<div class="state-bar diplo-bar"><span style="width:' + rel.relation + '%;background:#7fb1df"></span></div>' +
+          '</div>' +
+          '<div class="diplo-action-list">' + actions.map(function (action) {
+            var affordable = canAfford(st.res, action.cost || {});
+            var preBlocked = !affordable ||
+              (action.id === 'truce' && (rel.alliance || rel.relation < 45)) ||
+              (action.id === 'alliance' && rel.alliance) ||
+              (action.id === 'aid' && (!rel.alliance || (rel.aidTurn && G.turn - rel.aidTurn < 4))) ||
+              (action.id === 'cede' && !cedeReady);
+            return '<button type="button" class="diplo-action ' + (preBlocked ? 'is-lack' : '') + '" data-diplo-action="' + action.id + '">' +
+              '<span class="da-main"><strong>' + action.name + '</strong><small>' + action.note + '</small></span>' +
+              '<span class="da-cost">' + costText(action.cost) + '</span>' +
+            '</button>';
+          }).join('') + '</div>' +
+          '<p class="state-note">同盟与互不侵犯生效期间，双方均不能在舆图上互相进攻。割地会降低 5 点正统性。</p>';
+      }
+    } else {
+      var spyTargets = validDiploTargets(scn);
+      var spyTarget = ensureDiploTarget(scn);
+      if (!spyTarget) {
+        body = '<p class="focus-empty">当前已无可派遣密探的目标。</p>';
+      } else {
+        var heroes = (fdef.heroes || []).map(function (hdef) { return { def: hdef, state: G.heroes[hdef.id] }; })
+          .filter(function (item) { return item.state && item.state.alive; });
+        body =
+          '<div class="state-section-head"><strong>密探目标</strong><span>任务会降低双方关系</span></div>' +
+          renderDiploTargetBar(scn, spyTargets, spyTarget.id) +
+          '<div class="spy-list">' + Object.keys(SPY_MISSIONS).map(function (missionId) {
+            var mission = SPY_MISSIONS[missionId];
+            var enabled = null;
+            var options = heroes.map(function (item) {
+              var info = spyMissionInspect(G, item.def.id, missionId, spyTarget.id);
+              var firstOk = info.ok && !enabled;
+              if (firstOk) enabled = item.def.id;
+              var stateText = item.state.wounded > 0 ? '养伤 ' + item.state.wounded + ' 月' :
+                (item.state.cooldown > 0 ? '休整 ' + item.state.cooldown + ' 月' : (info.ok ? '可执行' : info.reason));
+              return '<option value="' + item.def.id + '"' + (info.ok ? '' : ' disabled') + (firstOk ? ' selected' : '') + '>' + item.def.name + ' · ' + stateText + '</option>';
+            }).join('');
+            var targetRegionId = spyTargetRegion(G, missionId, spyTarget.id);
+            var targetLine = targetRegionId ? '目标地块：' + regionName(scn, targetRegionId) : '';
+            return '<div class="spy-card">' +
+              '<div class="spy-head"><div><strong>' + mission.name + '</strong><span>' + mission.desc + '</span></div><span class="spy-cd">冷却 ' + mission.cooldown + ' 月</span></div>' +
+              (targetLine ? '<div class="spy-target-line">' + targetLine + '</div>' : '') +
+              '<div class="spy-foot">' +
+                '<select class="state-select" data-spy-hero="' + missionId + '" aria-label="选择执行宗师"' + (heroes.length ? '' : ' disabled') + '>' +
+                  (options || '<option>暂无可用宗师</option>') +
+                '</select>' +
+                '<button type="button" class="btn btn-sm ' + (enabled ? 'btn-gold' : '') + '" data-spy-go="' + missionId + '"' + (enabled ? '' : ' disabled') + '>执行</button>' +
+              '</div>' +
+              '<div class="spy-cost">' + costText(mission.cost) + '</div>' +
+            '</div>';
+          }).join('') + '</div>' +
+          '<p class="state-note">密探行动与宗师绝学共用休整冷却。偷取秘籍首次得手会永久增加灵气收入。</p>';
+      }
+    }
+
+    return '<div class="state-subtabs">' + viewTabs + '</div>' + statusCards + body;
+  }
+
   function renderWorldTab(scn) {
     var totalVp = scn.regions.reduce(function (sum, r) { return sum + r.vp; }, 0);
     var rows = scn.factions.map(function (f) {
@@ -5836,6 +7913,40 @@ button:focus-visible,
         ui.tab = btn.getAttribute('data-tab');
         ui.targetHeroId = null;
         render();
+      };
+    });
+
+    qsa('[data-state-view]').forEach(function (btn) {
+      btn.onclick = function () {
+        ui.stateView = btn.getAttribute('data-state-view');
+        render();
+      };
+    });
+
+    qsa('[data-internal-action]').forEach(function (btn) {
+      btn.onclick = function () {
+        internalAction(btn.getAttribute('data-internal-action'));
+      };
+    });
+
+    qsa('[data-diplo-target]').forEach(function (btn) {
+      btn.onclick = function () {
+        ui.diploTarget = btn.getAttribute('data-diplo-target');
+        render();
+      };
+    });
+
+    qsa('[data-diplo-action]').forEach(function (btn) {
+      btn.onclick = function () {
+        diplomacyAction(btn.getAttribute('data-diplo-action'), ui.diploTarget);
+      };
+    });
+
+    qsa('[data-spy-go]').forEach(function (btn) {
+      btn.onclick = function () {
+        var select = btn.parentNode.querySelector('[data-spy-hero]');
+        if (!select) return;
+        dispatchSpy(select.value, btn.getAttribute('data-spy-go'), ui.diploTarget);
       };
     });
 
@@ -5914,6 +8025,11 @@ button:focus-visible,
         if (reg.owner === G.playerId) {
           ui.move = { from: selectedId, to: regionId, qty: emptyUnits() };
           render();
+          return;
+        }
+        if (isDiplomacySafe(G, G.playerId, reg.owner)) {
+          var rel = diploState(G, G.playerId, reg.owner);
+          showToast('与 ' + factionName(scn, reg.owner) + (rel && rel.alliance ? ' 处于同盟，不能进攻。' : ' 的互不侵犯条约尚未到期。'));
           return;
         }
         ui.battle = { sourceId: selectedId, targetId: regionId, tactic: 'assault' };
@@ -6171,11 +8287,12 @@ button:focus-visible,
     var items = [
       { icon: 'swords', title: '选择与进攻', text: '点击己方地块选中，再点击相邻的非己方地块查看战况并发起进攻。进攻会投入该地块全部驻军，胜则占领，败则残部退回。' },
       { icon: 'move', title: '调动与换防', text: '选中己方地块后，点击相邻己方地块可调动驻军。在「武将」页选择换防，再点击己方地块，即可让宗师移驻并提供攻守加成。' },
-      { icon: 'scroll', title: '国策与资源', text: '每月获得一次收入，选定的国策每次推进一格。工业用于征召常规与精锐，灵气用于供养玄兵；政治点只用于事件与气运，不会消耗。' },
+      { icon: 'scroll', title: '国策与资源', text: '每月获得一次收入，选定的国策每次推进一格。工业、人力与灵气用于征召部队和宗师绝学；粮草与军饷每月扣除部队维护，政治点用于内政、外交与密探。' },
       { icon: 'sparkles', title: '宗师绝学与成长', text: '宗师随驻防地块参加攻防并积累历练，升级后攻守再加成。绝学消耗灵气，施放后进入冷却；战败时宗师可能负伤，负伤期间不能助阵或施放绝学。' },
       { icon: 'shield', title: '工事、补给与战法', text: '地块须有道路连回本方控制的首都，否则补给中断、攻守 -18%。工业与人力可把地块工事修至三级；出征前可选包抄、夜袭、宗师斩将或稳扎稳打。国策选定二级路线后，其余两条三级路线会锁定。' },
       { icon: 'scroll', title: '历史事件与连锁', text: '推进月份时会触发历史事件。不同选择会改变资源、军队与加成，并累积历史改写度；部分选择会在数月后开启新的历史连锁。' },
-      { icon: 'crown', title: '胜负条件', text: '二十四个回合内占领至少九块地，或让其他势力全部出局即可提前统合天下。终局按战略价值结算 S、A、B、C 评级。' }
+      { icon: 'crown', title: '内政、外交与密探', text: '在「内政」页可用粮草、军饷与政治点安抚民心、整顿吏治；也可向其他势力赠礼、缔约、结盟或请求援助。同盟与互不侵犯期间双方不得互相进攻。宗师还能执行密探任务，但会降低关系并进入休整。' },
+      { icon: 'crown', title: '胜负条件', text: '在限定回合内占领至少七成地块，或让其他势力全部出局即可提前统合天下。终局按战略价值结算 S、A、B、C 评级。' }
     ];
     return '<div class="modal-backdrop" data-modal-close="help"><div class="modal wide" role="dialog" aria-modal="true" aria-label="军令须知">' +
       '<div class="modal-pad">' +

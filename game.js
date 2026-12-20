@@ -18,7 +18,14 @@
     ic: { label: '工业', icon: 'factory', color: '#d4a84b' },
     pp: { label: '政治点', icon: 'landmark', color: '#7fb1df' },
     mp: { label: '人力', icon: 'users', color: '#6fbf9c' },
-    qi: { label: '灵气', icon: 'sparkles', color: '#b497e0' }
+    qi: { label: '灵气', icon: 'sparkles', color: '#b497e0' },
+    food: { label: '粮草', icon: 'star', color: '#c8a15d' },
+    pay: { label: '军饷', icon: 'crown', color: '#d9b65e' }
+  };
+  var STATE_META = {
+    morale: { label: '民心', color: '#6fbf9c', good: 'high', note: '影响人力、工业与粮草收入' },
+    corruption: { label: '腐败', color: '#e37d73', good: 'low', note: '过高会侵蚀工业、政治点与正统性' },
+    legitimacy: { label: '正统性', color: '#d4a84b', good: 'high', note: '影响政治点、灵气与外交筹码' }
   };
   var BRANCH_META = {
     industry: { tag: '工', title: '经世 · 工业与人力', icon: 'factory' },
@@ -64,6 +71,46 @@
       short: '低损失', atkMult: 0.88, winLossMult: 0.78, loseLossMult: 0.66
     }
   };
+  var SPY_MISSIONS = {
+    manual: {
+      id: 'manual', name: '偷取秘籍', desc: '窃取敌国武库与宗门秘卷，获得灵气、政治点与宗师历练。',
+      cost: { qi: 2, pp: 2 }, cooldown: 3
+    },
+    rail: {
+      id: 'rail', name: '破坏铁路', desc: '瘫痪敌方枢纽三个月，使其出击与城防受损。',
+      cost: { ic: 10, qi: 2 }, cooldown: 3
+    },
+    assassinate: {
+      id: 'assassinate', name: '刺杀军师', desc: '令敌方一名宗师负伤三个月，并削减其政治点。',
+      cost: { pp: 3, qi: 2 }, cooldown: 4
+    },
+    incite: {
+      id: 'incite', name: '策反守将', desc: '策动接壤敌军倒戈，将一块边境地块转归我方。',
+      cost: { food: 8, qi: 3 }, cooldown: 4
+    }
+  };
+  var INTERNAL_ACTIONS = {
+    relief: {
+      id: 'relief', name: '开仓赈济', desc: '安抚百姓，提升民心与正统性。',
+      cost: { food: 6 }, gain: { state: { morale: 10, legitimacy: 2 } }
+    },
+    payTroops: {
+      id: 'payTroops', name: '整军发饷', desc: '足额发饷，稳定军心并提振民心。',
+      cost: { pay: 6 }, gain: { state: { morale: 7, legitimacy: 1 } }
+    },
+    antiCorruption: {
+      id: 'antiCorruption', name: '整顿吏治', desc: '清查贪墨与空饷，压低腐败、提升正统性。',
+      cost: { pp: 3 }, gain: { state: { corruption: -11, legitimacy: 2 } }
+    },
+    proclaim: {
+      id: 'proclaim', name: '宣示正统', desc: '昭告天下，以礼法与功业强化政权名分。',
+      cost: { pp: 4, ic: 8 }, gain: { state: { legitimacy: 10, morale: 2 } }
+    },
+    requisition: {
+      id: 'requisition', name: '临时征粮', desc: '快速补充粮草，但会损耗民心并滋生腐败。',
+      cost: {}, gain: { res: { food: 12 }, state: { morale: -6, corruption: 2 } }
+    }
+  };
   var RANKS = {
     S: { title: '天可汗 · 史册之外', line: '你以一家之力横扫九州。史官落笔时手都在抖：这天下，怎么就这么姓了你的姓？' },
     A: { title: '一方霸主 · 问鼎在望', line: '你的名字已经和那些开国君主排在一起。只差一步，史书第一页就要换人写。' },
@@ -76,6 +123,8 @@
     setupScenarioId: DATA.scenarios[0].id,
     setupFactionId: DATA.scenarios[0].factions[0].id,
     tab: 'focus',
+    stateView: 'internal',
+    diploTarget: null,
     selectedRegion: null,
     targetHeroId: null,
     battle: null,
@@ -282,9 +331,13 @@
   function dateLabel(game) {
     var scn = game._scn;
     var total = scn.startMonth + (game.turn - 1);
-    var year = scn.year + Math.floor(total / 12);
     var month = (total % 12) + 1;
-    return year + '年' + month + '月';
+    if (scn.bc) {
+      var bcYear = Math.abs(scn.year) - Math.floor(total / 12);
+      if (bcYear <= 0) return '公元' + (1 - bcYear) + '年' + month + '月';
+      return '公元前' + bcYear + '年' + month + '月';
+    }
+    return (scn.year + Math.floor(total / 12)) + '年' + month + '月';
   }
 
   function describeEffects(scn, effects) {
@@ -293,7 +346,13 @@
     if (effects.res) {
       Object.keys(effects.res).forEach(function (key) {
         var v = effects.res[key];
-        if (v) parts.push(RES_META[key].label + ' ' + signed(v));
+        if (v && RES_META[key]) parts.push(RES_META[key].label + ' ' + signed(v));
+      });
+    }
+    if (effects.state) {
+      Object.keys(effects.state).forEach(function (key) {
+        var v = effects.state[key];
+        if (v && STATE_META[key]) parts.push(STATE_META[key].label + ' ' + signed(v));
       });
     }
     if (effects.mods) {
@@ -341,6 +400,7 @@
   function initGame(scenarioId, factionId) {
     var scn = getScenario(scenarioId);
     var fac = factionById(scn, factionId) || scn.factions[0];
+    var startState = scn.startState || {};
     var game = {
       _scn: scn,
       scenarioId: scn.id,
@@ -371,15 +431,35 @@
     scn.factions.forEach(function (f) {
       var mods = { icMult: 0, mpMult: 0, atk: 0, def: 0, qiFlat: 0, ppFlat: 0 };
       Object.keys(f.mods || {}).forEach(function (k) { mods[k] = f.mods[k]; });
+      var diplomacy = {};
+      scn.factions.forEach(function (other) {
+        if (other.id === f.id) return;
+        diplomacy[other.id] = {
+          relation: 32,
+          alliance: false,
+          truce: 0,
+          giftTurn: 0,
+          aidTurn: 0
+        };
+      });
       game.factions[f.id] = {
         id: f.id,
         res: {
           ic: scn.startRes.ic,
           pp: scn.startRes.pp,
           mp: scn.startRes.mp,
-          qi: scn.startRes.qi
+          qi: scn.startRes.qi,
+          food: scn.startRes.food || 18,
+          pay: scn.startRes.pay || 14
+        },
+        state: {
+          morale: startState.morale || 68,
+          corruption: startState.corruption || 12,
+          legitimacy: startState.legitimacy || 58
         },
         mods: mods,
+        diplomacy: diplomacy,
+        stolenFrom: [],
         focus: { completed: [], active: null },
         assaultBonus: null,
         eliminated: false
@@ -405,7 +485,8 @@
         units: normalizeUnits(r.units),
         fort: 0,
         guardBonus: 0,
-        guardTurns: 0
+        guardTurns: 0,
+        railDisabled: 0
       };
     });
 
@@ -429,6 +510,8 @@
     var mp = 0;
     var qi = 0;
     var ppTrait = 0;
+    var granaries = 0;
+    var railHubs = 0;
     owned.forEach(function (rid) {
       var yieldData = regionDef(scn, rid).yield;
       var bonus = regionTraitYield(scn, rid);
@@ -439,23 +522,45 @@
       mp += bonus.mp;
       qi += bonus.qi;
       ppTrait += bonus.pp;
+      var traits = regionDef(scn, rid).traits || [];
+      if (traits.indexOf('granary') !== -1) granaries += 1;
+      if (traits.indexOf('rail') !== -1) railHubs += 1;
     });
+    var morale = st.state ? st.state.morale : 68;
+    var corruption = st.state ? st.state.corruption : 12;
+    var legitimacy = st.state ? st.state.legitimacy : 58;
+    var moraleFactor = 0.86 + morale / 320;
+    var cleanFactor = 1 - corruption / 280;
+    var orderFactor = 0.9 + legitimacy / 520;
+    var units = totalFactionUnits(game, fid);
     return {
-      ic: Math.max(1, Math.round(ic * (1 + (st.mods.icMult || 0)))),
-      mp: Math.max(1, Math.round(mp * (1 + (st.mods.mpMult || 0)))),
-      qi: Math.max(0, qi + (st.mods.qiFlat || 0)),
-      pp: Math.max(0, 2 + (st.mods.ppFlat || 0) + ppTrait)
+      ic: Math.max(1, Math.round(ic * (1 + (st.mods.icMult || 0)) * moraleFactor * cleanFactor)),
+      mp: Math.max(1, Math.round(mp * (1 + (st.mods.mpMult || 0)) * moraleFactor)),
+      qi: Math.max(0, Math.round((qi + (st.mods.qiFlat || 0)) * orderFactor)),
+      pp: Math.max(0, Math.floor((2 + (st.mods.ppFlat || 0) + ppTrait) * orderFactor)),
+      food: Math.max(1, Math.round((mp * 0.58 + granaries * 1.4) * moraleFactor)),
+      pay: Math.max(1, Math.round((ic * 0.2 + railHubs * 0.8) * cleanFactor)),
+      upkeepFood: Math.ceil(units / 4),
+      upkeepPay: Math.ceil(units / 5)
     };
   }
 
   function payCost(res, cost) {
     res.ic -= cost.ic || 0;
+    res.pp -= cost.pp || 0;
     res.mp -= cost.mp || 0;
     res.qi -= cost.qi || 0;
+    res.food -= cost.food || 0;
+    res.pay -= cost.pay || 0;
   }
 
   function canAfford(res, cost) {
-    return res.ic >= (cost.ic || 0) && res.mp >= (cost.mp || 0) && res.qi >= (cost.qi || 0);
+    return res.ic >= (cost.ic || 0) &&
+      res.pp >= (cost.pp || 0) &&
+      res.mp >= (cost.mp || 0) &&
+      res.qi >= (cost.qi || 0) &&
+      (res.food || 0) >= (cost.food || 0) &&
+      (res.pay || 0) >= (cost.pay || 0);
   }
 
   function applyEffects(game, fid, effects) {
@@ -468,8 +573,16 @@
       Object.keys(effects.res).forEach(function (key) {
         var v = effects.res[key];
         if (!v) return;
-        st.res[key] = Math.max(0, st.res[key] + v);
-        parts.push(RES_META[key].label + ' ' + signed(v));
+        st.res[key] = Math.max(0, (st.res[key] || 0) + v);
+        if (RES_META[key]) parts.push(RES_META[key].label + ' ' + signed(v));
+      });
+    }
+    if (effects.state) {
+      Object.keys(effects.state).forEach(function (key) {
+        var v = effects.state[key];
+        if (!v || !STATE_META[key]) return;
+        st.state[key] = clamp((st.state[key] || 0) + v, 0, 100);
+        parts.push(STATE_META[key].label + ' ' + signed(v));
       });
     }
     if (effects.mods) {
@@ -493,6 +606,379 @@
       }
     }
     return parts;
+  }
+
+  function costText(cost) {
+    var parts = [];
+    Object.keys(cost || {}).forEach(function (key) {
+      if (!cost[key]) return;
+      parts.push((RES_META[key] ? RES_META[key].label : key) + ' ' + cost[key]);
+    });
+    return parts.join(' / ') || '无消耗';
+  }
+
+  function internalAction(actionId) {
+    if (!G || G.gameOver || G.activeEvent) return;
+    var action = INTERNAL_ACTIONS[actionId];
+    if (!action) return;
+    var st = G.factions[G.playerId];
+    if (!canAfford(st.res, action.cost || {})) {
+      showToast('资源不足：' + action.name + ' 需要 ' + costText(action.cost));
+      return;
+    }
+    payCost(st.res, action.cost || {});
+    var parts = applyEffects(G, G.playerId, action.gain || {});
+    log(G, 'sys', '内政「' + action.name + '」：' + (parts.join('，') || '政令已下达') + '。');
+    showToast(action.name + ' 已完成');
+    render();
+  }
+
+  function diploState(game, fid, otherId) {
+    var st = game.factions[fid];
+    if (!st || otherId === 'neutral' || !st.diplomacy) return null;
+    if (!st.diplomacy[otherId]) {
+      st.diplomacy[otherId] = {
+        relation: 32,
+        alliance: false,
+        truce: 0,
+        giftTurn: 0,
+        aidTurn: 0
+      };
+    }
+    return st.diplomacy[otherId];
+  }
+
+  function setRelation(game, a, b, value) {
+    var next = clamp(Math.round(value), 0, 100);
+    var da = diploState(game, a, b);
+    var db = diploState(game, b, a);
+    if (da) da.relation = next;
+    if (db) db.relation = next;
+  }
+
+  function changeRelation(game, a, b, delta) {
+    var da = diploState(game, a, b);
+    if (!da) return 0;
+    setRelation(game, a, b, da.relation + delta);
+    return da.relation;
+  }
+
+  function setDiploFlag(game, a, b, key, value) {
+    var da = diploState(game, a, b);
+    var db = diploState(game, b, a);
+    if (da) da[key] = value;
+    if (db) db[key] = value;
+  }
+
+  function isDiplomacySafe(game, a, b) {
+    if (!a || !b || a === 'neutral' || b === 'neutral' || a === b) return false;
+    var da = diploState(game, a, b);
+    var db = diploState(game, b, a);
+    return !!((da && (da.alliance || da.truce > 0)) || (db && (db.alliance || db.truce > 0)));
+  }
+
+  function validDiploTargets(scn) {
+    return scn.factions.filter(function (f) {
+      return f.id !== G.playerId && G.factions[f.id] && !G.factions[f.id].eliminated;
+    });
+  }
+
+  function ensureDiploTarget(scn) {
+    var targets = validDiploTargets(scn);
+    var found = targets.find(function (f) { return f.id === ui.diploTarget; });
+    if (!found && targets.length) {
+      ui.diploTarget = targets[0].id;
+      found = targets[0];
+    }
+    return found || null;
+  }
+
+  function diplomacyAction(actionId, targetId) {
+    if (!G || G.gameOver || G.activeEvent) return;
+    var scn = G._scn;
+    var target = factionById(scn, targetId);
+    var targetSt = target ? G.factions[targetId] : null;
+    if (!target || !targetSt || targetSt.eliminated) return;
+    var st = G.factions[G.playerId];
+    var rel = diploState(G, G.playerId, targetId);
+    if (!rel) return;
+    var changed = false;
+
+    if (actionId === 'gift') {
+      var giftCost = { ic: 12 };
+      if (rel.giftTurn === G.turn) {
+        showToast('本月已向该势力赠礼。');
+        return;
+      }
+      if (!canAfford(st.res, giftCost)) {
+        showToast('赠礼需要 ' + costText(giftCost));
+        return;
+      }
+      payCost(st.res, giftCost);
+      rel.giftTurn = G.turn;
+      var relation = changeRelation(G, G.playerId, targetId, 18);
+      log(G, 'sys', '向 ' + target.name + ' 赠礼（工业 -12），双方关系升至 ' + relation + '。');
+      showToast('双方关系改善至 ' + relation);
+      changed = true;
+    } else if (actionId === 'truce') {
+      var truceCost = { pp: 2 };
+      if (rel.alliance) {
+        showToast('双方已是同盟，无需另订互不侵犯。');
+        return;
+      }
+      if (rel.relation < 45) {
+        showToast('关系达到 45 后才能签订互不侵犯。');
+        return;
+      }
+      if (!canAfford(st.res, truceCost)) {
+        showToast('缔约需要 ' + costText(truceCost));
+        return;
+      }
+      payCost(st.res, truceCost);
+      setDiploFlag(G, G.playerId, targetId, 'truce', 5);
+      changeRelation(G, G.playerId, targetId, 5);
+      log(G, 'sys', '与 ' + target.name + ' 签订互不侵犯条约，有效期 5 个月（政治点 -2）。');
+      showToast('互不侵犯条约生效 5 个月');
+      changed = true;
+    } else if (actionId === 'alliance') {
+      var allianceCost = { pp: 4, ic: 6 };
+      if (rel.alliance) {
+        showToast('双方已结为同盟。');
+        return;
+      }
+      if (rel.relation < 65) {
+        showToast('关系达到 65 后才能缔结同盟。');
+        return;
+      }
+      if (!canAfford(st.res, allianceCost)) {
+        showToast('缔盟需要 ' + costText(allianceCost));
+        return;
+      }
+      payCost(st.res, allianceCost);
+      setDiploFlag(G, G.playerId, targetId, 'alliance', true);
+      setDiploFlag(G, G.playerId, targetId, 'truce', 0);
+      changeRelation(G, G.playerId, targetId, 8);
+      log(G, 'sys', '与 ' + target.name + ' 缔结同盟，双方不得互相进攻（政治点 -4，工业 -6）。');
+      showToast('同盟已缔结：' + target.name);
+      changed = true;
+    } else if (actionId === 'aid') {
+      if (!rel.alliance) {
+        showToast('只有同盟可以请求援军与物资。');
+        return;
+      }
+      if (rel.aidTurn && G.turn - rel.aidTurn < 4) {
+        showToast('该盟友正在筹备上一轮援助，4 个月后才能再次求援。');
+        return;
+      }
+      var transferIc = Math.min(14, Math.max(0, Math.floor(targetSt.res.ic * 0.25)));
+      var transferMp = Math.min(4, Math.max(0, Math.floor(targetSt.res.mp * 0.25)));
+      var transferQi = Math.min(2, Math.max(0, Math.floor(targetSt.res.qi * 0.25)));
+      if (transferIc + transferMp + transferQi <= 0) {
+        showToast(target.name + ' 已无余力提供援助。');
+        return;
+      }
+      targetSt.res.ic -= transferIc;
+      targetSt.res.mp -= transferMp;
+      targetSt.res.qi -= transferQi;
+      st.res.ic += transferIc;
+      st.res.mp += transferMp;
+      st.res.qi += transferQi;
+      rel.aidTurn = G.turn;
+      changeRelation(G, G.playerId, targetId, -5);
+      log(G, 'sys', target.name + ' 提供援助：工业 +' + transferIc + '、人力 +' + transferMp + '、灵气 +' + transferQi + '。');
+      showToast('已获得 ' + target.name + ' 援助');
+      changed = true;
+    } else if (actionId === 'cede') {
+      var rid = ui.selectedRegion;
+      var reg = rid ? G.regions[rid] : null;
+      var rdef = rid ? regionDef(scn, rid) : null;
+      var playerFaction = factionById(scn, G.playerId);
+      if (!reg || !rdef || reg.owner !== G.playerId) {
+        showToast('请先在地图上选中一块己方地块。');
+        return;
+      }
+      if (ownedRegionIds(G, G.playerId).length <= 1) {
+        showToast('不能割让最后一块领土。');
+        return;
+      }
+      if (playerFaction && playerFaction.capital === rid) {
+        showToast('首都不可割让。');
+        return;
+      }
+      reg.owner = targetId;
+      reg.fort = 0;
+      reg.guardBonus = 0;
+      reg.guardTurns = 0;
+      reg.railDisabled = 0;
+      reg.units = normalizeUnits(reg.units);
+      Object.keys(G.heroes).forEach(function (hid) {
+        var h = G.heroes[hid];
+        if (h.alive && h.factionId === G.playerId && h.assigned === rid) {
+          h.assigned = preferredOwnedRegion(G, G.playerId);
+          h.wounded = Math.max(h.wounded || 0, 1);
+        }
+      });
+      setDiploFlag(G, G.playerId, targetId, 'alliance', true);
+      setDiploFlag(G, G.playerId, targetId, 'truce', 0);
+      setRelation(G, G.playerId, targetId, 78);
+      st.state.legitimacy = clamp(st.state.legitimacy - 5, 0, 100);
+      ui.selectedRegion = preferredOwnedRegion(G, G.playerId);
+      log(G, 'sys', '将 ' + rdef.name + ' 割让给 ' + target.name + '，换取同盟与支持（正统性 -5）。');
+      showToast('已割让 ' + rdef.name + ' 并缔结同盟');
+      checkImmediateEnd(G);
+      changed = true;
+    }
+
+    if (changed) render();
+  }
+
+  function spyTargetRegion(game, missionId, targetId) {
+    var scn = game._scn;
+    var owned = ownedRegionIds(game, targetId);
+    if (missionId === 'incite') {
+      var borders = [];
+      owned.forEach(function (rid) {
+        var touches = neighbors(scn, rid).some(function (nid) {
+          return game.regions[nid].owner === game.playerId;
+        });
+        if (touches) borders.push(rid);
+      });
+      borders.sort(function (a, b) {
+        return totalUnits(game.regions[a].units) - totalUnits(game.regions[b].units);
+      });
+      return borders[0] || null;
+    }
+    if (missionId === 'rail') {
+      var rails = owned.filter(function (rid) {
+        return (regionDef(scn, rid).traits || []).indexOf('rail') !== -1;
+      });
+      return rails[0] || null;
+    }
+    owned.sort(function (a, b) {
+      return totalUnits(game.regions[b].units) - totalUnits(game.regions[a].units);
+    });
+    return owned[0] || null;
+  }
+
+  function spyMissionInspect(game, heroId, missionId, targetId) {
+    var mission = SPY_MISSIONS[missionId];
+    var h = game.heroes[heroId];
+    var targetSt = game.factions[targetId];
+    if (!mission) return { ok: false, reason: '未知密令' };
+    if (!h || !h.alive || h.factionId !== game.playerId) return { ok: false, reason: '宗师不可用' };
+    if (h.wounded > 0) return { ok: false, reason: '养伤中' };
+    if (h.cooldown > 0) return { ok: false, reason: '休整 ' + h.cooldown + ' 月' };
+    if (!targetSt || targetSt.eliminated) return { ok: false, reason: '目标已出局' };
+    if (!canAfford(game.factions[game.playerId].res, mission.cost)) {
+      return { ok: false, reason: '资源不足' };
+    }
+    var regionId = spyTargetRegion(game, missionId, targetId);
+    if (!regionId && missionId !== 'assassinate' && missionId !== 'manual') {
+      return { ok: false, reason: missionId === 'incite' ? '无接壤敌境' : '无可破坏枢纽' };
+    }
+    if (missionId === 'assassinate') {
+      var hasHero = Object.keys(game.heroes).some(function (hid) {
+        var other = game.heroes[hid];
+        return other.alive && other.factionId === targetId && other.wounded <= 0;
+      });
+      if (!hasHero) return { ok: false, reason: '敌方已无宗师' };
+    }
+    return { ok: true, reason: '', mission: mission, state: h, target: targetSt, regionId: regionId };
+  }
+
+  function dispatchSpy(heroId, missionId, targetId) {
+    if (!G || G.gameOver || G.activeEvent) return;
+    var info = spyMissionInspect(G, heroId, missionId, targetId);
+    if (!info.ok) {
+      showToast(info.reason || '密令不可用');
+      return;
+    }
+    var scn = G._scn;
+    var st = G.factions[G.playerId];
+    var targetSt = info.target;
+    var targetDef = factionById(scn, targetId);
+    var hdef = heroDef(scn, heroId);
+    var mission = info.mission;
+    payCost(st.res, mission.cost);
+    var parts = [];
+
+    if (missionId === 'manual') {
+      var firstSteal = targetSt.stolenFrom.indexOf(G.playerId) === -1;
+      targetSt.stolenFrom.push(G.playerId);
+      if (firstSteal && st.mods.qiFlat < 3) {
+        st.mods.qiFlat = (st.mods.qiFlat || 0) + 1;
+        parts.push('灵气/月永久 +1');
+      }
+      st.res.qi += 3;
+      st.res.pp += 4;
+      parts.push('灵气 +3，政治点 +4');
+      awardHeroXp(G, heroId, 35, true);
+      changeRelation(G, G.playerId, targetId, -18);
+    } else if (missionId === 'rail') {
+      var railReg = G.regions[info.regionId];
+      railReg.railDisabled = Math.max(railReg.railDisabled || 0, 3);
+      railReg.fort = Math.max(0, (railReg.fort || 0) - 1);
+      var railName = regionName(scn, info.regionId);
+      parts.push(railName + ' 铁路瘫痪 3 月、工事 -1');
+      changeRelation(G, G.playerId, targetId, -22);
+      awardHeroXp(G, heroId, 36, true);
+    } else if (missionId === 'assassinate') {
+      var victimId = Object.keys(G.heroes).find(function (hid) {
+        var other = G.heroes[hid];
+        return other.alive && other.factionId === targetId && other.wounded <= 0;
+      });
+      if (victimId) {
+        var victim = G.heroes[victimId];
+        var victimDef = heroDef(scn, victimId);
+        targetSt.res.pp = Math.max(0, targetSt.res.pp - 4);
+        victim.wounded = Math.max(victim.wounded || 0, 3);
+        if (victim.assigned) {
+          Object.keys(G.heroes).forEach(function (hid) {
+            var allyHero = G.heroes[hid];
+            if (hid !== victimId && allyHero.alive && allyHero.factionId === targetId && allyHero.assigned === victim.assigned) {
+              allyHero.cooldown = Math.max(allyHero.cooldown || 0, 2);
+            }
+          });
+        }
+        parts.push((victimDef ? victimDef.name : '敌方宗师') + ' 负伤 3 月，政治点 -4');
+      }
+      changeRelation(G, G.playerId, targetId, -28);
+      awardHeroXp(G, heroId, 42, true);
+    } else if (missionId === 'incite') {
+      var regionId = info.regionId;
+      var defected = G.regions[regionId];
+      var defectedName = regionName(scn, regionId);
+      Object.keys(G.heroes).forEach(function (hid) {
+        var other = G.heroes[hid];
+        if (other.alive && other.factionId === targetId && other.assigned === regionId) {
+          other.assigned = preferredOwnedRegion(G, targetId);
+          other.wounded = Math.max(other.wounded || 0, 2);
+        }
+      });
+      defected.owner = G.playerId;
+      defected.fort = Math.max(0, (defected.fort || 0) - 1);
+      defected.guardBonus = 0;
+      defected.guardTurns = 0;
+      defected.railDisabled = 0;
+      defected.units = normalizeUnits(defected.units);
+      TYPES.forEach(function (type) {
+        defected.units[type] = Math.min(defected.units[type], type === 'main' ? 2 : 1);
+      });
+      if (totalUnits(defected.units) === 0) defected.units.main = 1;
+      parts.push(defectedName + ' 守军倒戈，地块转归我方');
+      changeRelation(G, G.playerId, targetId, -35);
+      handleElimination(G, targetId);
+      if (!G.regions[ui.selectedRegion] || G.regions[ui.selectedRegion].owner !== G.playerId) {
+        ui.selectedRegion = regionId;
+      }
+      awardHeroXp(G, heroId, 55, true);
+      checkImmediateEnd(G);
+    }
+
+    info.state.cooldown = mission.cooldown;
+    log(G, 'event', '【密探】' + (hdef ? hdef.name : '宗师') + ' 对 ' + targetDef.name + ' 执行「' + mission.name + '」：' + parts.join('，') + '。');
+    showToast(hdef ? hdef.name + ' 完成密令：' + mission.name : '密令完成');
+    render();
   }
 
   function advanceFocus(game, fid) {
@@ -1187,15 +1673,46 @@
       var st = game.factions[f.id];
       if (st.eliminated) return;
       var inc = calcIncome(game, f.id);
+      var shortages = [];
       st.res.ic += inc.ic;
       st.res.pp += inc.pp;
       st.res.mp += inc.mp;
       st.res.qi += inc.qi;
+      var foodBefore = st.res.food || 0;
+      var payBefore = st.res.pay || 0;
+      var foodNet = inc.food - inc.upkeepFood;
+      var payNet = inc.pay - inc.upkeepPay;
+      st.res.food = Math.max(0, foodBefore + foodNet);
+      st.res.pay = Math.max(0, payBefore + payNet);
+      st.state.corruption = clamp(st.state.corruption + 1, 0, 100);
+      var foodShort = foodBefore + inc.food < inc.upkeepFood;
+      var payShort = payBefore + inc.pay < inc.upkeepPay;
+      if (foodShort) {
+        st.state.morale = clamp(st.state.morale - 4, 0, 100);
+        shortages.push('粮草不济，民心 -4');
+      }
+      if (payShort) {
+        st.state.morale = clamp(st.state.morale - 3, 0, 100);
+        st.state.corruption = clamp(st.state.corruption + 2, 0, 100);
+        shortages.push('军饷短缺，民心 -3、腐败 +2');
+      }
+      if (st.state.corruption >= 55) {
+        st.state.legitimacy = clamp(st.state.legitimacy - 1, 0, 100);
+      }
+      if (st.state.morale <= 30) {
+        st.state.legitimacy = clamp(st.state.legitimacy - 1, 0, 100);
+      }
+      inc.foodNet = foodNet;
+      inc.payNet = payNet;
+      inc.shortages = shortages;
       if (f.id === game.playerId) playerIncome = inc;
       advanceFocus(game, f.id);
       if (f.id !== game.playerId) autoPickFocus(game, f.id);
     });
-    return playerIncome || { ic: 0, mp: 0, qi: 0, pp: 0 };
+    return playerIncome || {
+      ic: 0, mp: 0, qi: 0, pp: 0, food: 0, pay: 0,
+      upkeepFood: 0, upkeepPay: 0, foodNet: 0, payNet: 0, shortages: []
+    };
   }
 
   function triggerEventIfAny(game) {
@@ -1280,7 +1797,9 @@
     }
     G.turn += 1;
     var inc = collectIncome(G);
-    log(G, 'sys', dateLabel(G) + '月入：工业 +' + inc.ic + '、人力 +' + inc.mp + '、灵气 +' + inc.qi + '、政治点 +' + inc.pp + '。');
+    log(G, 'sys', dateLabel(G) + '月入：工业 +' + inc.ic + '、人力 +' + inc.mp + '、灵气 +' + inc.qi + '、政治点 +' + inc.pp +
+      '、粮草 ' + signed(inc.foodNet) + '（维护 ' + inc.upkeepFood + '）、军饷 ' + signed(inc.payNet) + '（维护 ' + inc.upkeepPay + '）。');
+    if (inc.shortages && inc.shortages.length) log(G, 'loss', '月度结算：' + inc.shortages.join('；') + '。');
     if (!triggerEventIfAny(G)) {
       runAIPhase(G);
       afterAIPhase(G);
@@ -1298,12 +1817,23 @@
     });
     Object.keys(game.regions).forEach(function (rid) {
       var reg = game.regions[rid];
-      if (!reg || reg.guardTurns <= 0) return;
-      reg.guardTurns -= 1;
-      if (reg.guardTurns <= 0) {
-        reg.guardTurns = 0;
-        reg.guardBonus = 0;
+      if (!reg) return;
+      if (reg.railDisabled > 0) reg.railDisabled -= 1;
+      if (reg.guardTurns > 0) {
+        reg.guardTurns -= 1;
+        if (reg.guardTurns <= 0) {
+          reg.guardTurns = 0;
+          reg.guardBonus = 0;
+        }
       }
+    });
+    Object.keys(game.factions).forEach(function (fid) {
+      var st = game.factions[fid];
+      if (!st || !st.diplomacy) return;
+      Object.keys(st.diplomacy).forEach(function (otherId) {
+        var rel = st.diplomacy[otherId];
+        if (rel && rel.truce > 0) rel.truce -= 1;
+      });
     });
     if (ui.selectedRegion && game.regions[ui.selectedRegion] && game.regions[ui.selectedRegion].owner !== game.playerId) {
       var pref = preferredOwnedRegion(game, game.playerId);
@@ -1399,6 +1929,7 @@
       sources.forEach(function (srcId) {
         neighbors(scn, srcId).forEach(function (targetId) {
           if (game.regions[targetId].owner === fid) return;
+          if (isDiplomacySafe(game, fid, game.regions[targetId].owner)) return;
           var odds = battleOdds(game, fid, srcId, targetId);
           var threshold = game.regions[targetId].owner === 'neutral' ? 0.56 : 0.61;
           if (odds.p < threshold) return;
@@ -1430,9 +1961,10 @@
     payCost(st.res, cost);
     G.regions[destId].units[typeId] += 1;
     var costParts = [];
-    if (cost.ic) costParts.push('工业 -' + cost.ic);
-    if (cost.mp) costParts.push('人力 -' + cost.mp);
-    if (cost.qi) costParts.push('灵气 -' + cost.qi);
+    Object.keys(cost).forEach(function (key) {
+      if (!cost[key]) return;
+      costParts.push((RES_META[key] ? RES_META[key].label : key) + ' -' + cost[key]);
+    });
     log(G, 'sys', '在 ' + regionName(scn, destId) + ' 征召 ' + scn.units[typeId].name + ' ×1（' + costParts.join('，') + '）。');
     showToast(scn.units[typeId].name + ' 已部署至 ' + regionName(scn, destId));
     render();
@@ -1704,7 +2236,7 @@
     neighbors(scn, selectedId).forEach(function (nid) {
       var target = game.regions[nid];
       if (target.owner === game.playerId) out.moveable.push(nid);
-      else out.attackable.push(nid);
+      else if (!isDiplomacySafe(game, game.playerId, target.owner)) out.attackable.push(nid);
     });
     return out;
   }
@@ -1792,6 +2324,7 @@
       { id: 'focus', label: '国策', icon: 'scroll' },
       { id: 'military', label: '军务', icon: 'swords' },
       { id: 'heroes', label: '武将', icon: 'sparkles' },
+      { id: 'state', label: '内政', icon: 'crown' },
       { id: 'world', label: '天下', icon: 'landmark' }
     ].map(function (t) {
       var badge = '';
@@ -1803,6 +2336,7 @@
     if (ui.tab === 'focus') sideBody = renderFocusTab(scn);
     else if (ui.tab === 'military') sideBody = renderMilitaryTab(scn);
     else if (ui.tab === 'heroes') sideBody = renderHeroesTab(scn);
+    else if (ui.tab === 'state') sideBody = renderStateTab(scn);
     else sideBody = renderWorldTab(scn);
 
     var sideFoot = '<div class="side-foot"><span>' + (G.turn >= G.maxTurns ? '最后一回合，点击「结束战局」结算。' : '推进一月后，各势力将行动并结算收入。') + '</span></div>';
@@ -1866,6 +2400,9 @@
       statusBits.push('<span class="supply-warning">' + (owner === G.playerId ? '补给中断' : '敌军补给中断') + ' · 攻守 -18%</span>');
     }
     statusBits.push('<span class="trait-chip fort-chip">工事 Lv.' + fortLevel + '/3 · 防御 +' + (fortLevel * 12) + '%</span>');
+    if (reg.railDisabled > 0) {
+      statusBits.push('<span class="trait-chip status-wound">铁路瘫痪 ' + reg.railDisabled + ' 月</span>');
+    }
     if (guardBonus > 0) {
       statusBits.push('<span class="trait-chip guard-chip">临时守备 +' + Math.round(guardBonus * 100) + '%</span>');
     }
@@ -1905,7 +2442,10 @@
         }
       }
     } else {
-      hint = '这是' + ownerName + '的地块。先选择相邻的己方地块，再点击此处发起进攻。';
+      var enemyRel = owner === 'neutral' ? null : diploState(G, G.playerId, owner);
+      hint = enemyRel && (enemyRel.alliance || enemyRel.truce > 0)
+        ? '这是' + ownerName + '的地块，当前受' + (enemyRel.alliance ? '同盟' : '互不侵犯条约') + '保护，不能进攻。'
+        : '这是' + ownerName + '的地块。先选择相邻的己方地块，再点击此处发起进攻。';
     }
 
     return '<div class="region-strip">' +
@@ -1987,9 +2527,11 @@
       var cost = base.cost;
       var affordable = canAfford(st.res, cost) && !!destId;
       var costChips = '';
-      if (cost.ic) costChips += '<span class="cost-chip ' + (st.res.ic < cost.ic ? 'lack' : '') + '">' + icon('factory', 'icon-sm') + cost.ic + '</span>';
-      if (cost.mp) costChips += '<span class="cost-chip ' + (st.res.mp < cost.mp ? 'lack' : '') + '">' + icon('users', 'icon-sm') + cost.mp + '</span>';
-      if (cost.qi) costChips += '<span class="cost-chip ' + (st.res.qi < cost.qi ? 'lack' : '') + '">' + icon('sparkles', 'icon-sm') + cost.qi + '</span>';
+      Object.keys(cost).forEach(function (key) {
+        var amount = cost[key] || 0;
+        if (!amount || !RES_META[key]) return;
+        costChips += '<span class="cost-chip ' + ((st.res[key] || 0) < amount ? 'lack' : '') + '">' + icon(RES_META[key].icon, 'icon-sm') + amount + '</span>';
+      });
       return '<div class="unit-card">' +
         '<div class="uc-icon" style="color:' + UNIT_COLORS[type] + '">' + icon(base.icon, 'icon-lg') + '</div>' +
         '<div class="uc-main">' +
@@ -2066,6 +2608,146 @@
     return '<p class="focus-empty" style="margin-bottom:10px">宗师随驻防地块参战并积累历练，每提升一重境界，攻守加成再增 3%。绝学需消耗灵气，施放或战败负伤后会进入冷却与养伤；每位宗师同一时间只能驻防一处。</p>' + cards;
   }
 
+  function relationLabel(relation) {
+    if (relation.alliance) return '同盟';
+    if (relation.truce > 0) return '互不侵犯 ' + relation.truce + ' 月';
+    if (relation.relation >= 65) return '友好';
+    if (relation.relation >= 45) return '可缔约';
+    if (relation.relation >= 25) return '中立';
+    return '敌视';
+  }
+
+  function renderDiploTargetBar(scn, targets, selectedId) {
+    return '<div class="state-target-bar">' + targets.map(function (f) {
+      return '<button type="button" class="state-target ' + (f.id === selectedId ? 'active' : '') + '" data-diplo-target="' + f.id + '">' +
+        '<span class="standing-dot" style="--fc:' + f.color + '"></span>' + f.name +
+      '</button>';
+    }).join('') + '</div>';
+  }
+
+  function renderStateTab(scn) {
+    var st = G.factions[G.playerId];
+    var fdef = factionById(scn, G.playerId);
+    var income = calcIncome(G, G.playerId);
+    var view = ui.stateView || 'internal';
+    var viewTabs = [
+      { id: 'internal', label: '内政' },
+      { id: 'diplomacy', label: '外交' },
+      { id: 'spy', label: '密探' }
+    ].map(function (item) {
+      return '<button type="button" class="state-subtab ' + (view === item.id ? 'active' : '') + '" data-state-view="' + item.id + '">' + item.label + '</button>';
+    }).join('');
+
+    var statusCards =
+      '<div class="state-grid">' +
+        '<div class="state-metric"><span class="sm-label">民心</span><strong style="color:#79c9a7">' + st.state.morale + '</strong><div class="state-bar"><span style="width:' + st.state.morale + '%;background:#6fbf9c"></span></div><small>影响人力、工业与粮草</small></div>' +
+        '<div class="state-metric"><span class="sm-label">腐败</span><strong style="color:#ea9188">' + st.state.corruption + '</strong><div class="state-bar"><span style="width:' + st.state.corruption + '%;background:#d9685d"></span></div><small>每月 +1，侵蚀收入</small></div>' +
+        '<div class="state-metric"><span class="sm-label">正统性</span><strong style="color:#e1bd6c">' + st.state.legitimacy + '</strong><div class="state-bar"><span style="width:' + st.state.legitimacy + '%;background:#d4a84b"></span></div><small>影响政治点、灵气与外交</small></div>' +
+        '<div class="state-metric"><span class="sm-label">粮草</span><strong>' + st.res.food + '</strong><small>月入 +' + income.food + ' / 维护 ' + income.upkeepFood + '</small></div>' +
+        '<div class="state-metric"><span class="sm-label">军饷</span><strong>' + st.res.pay + '</strong><small>月入 +' + income.pay + ' / 维护 ' + income.upkeepPay + '</small></div>' +
+        '<div class="state-metric"><span class="sm-label">月度净额</span><strong style="font-size:15px">粮 ' + signed(income.food - income.upkeepFood) + ' · 饷 ' + signed(income.pay - income.upkeepPay) + '</strong><small>短缺会损伤民心与政权</small></div>' +
+      '</div>';
+
+    var body = '';
+    if (view === 'internal') {
+      body = '<div class="state-section-head"><strong>施政</strong><span>每次施政立即结算</span></div>' +
+        '<div class="state-action-list">' + Object.keys(INTERNAL_ACTIONS).map(function (id) {
+          var action = INTERNAL_ACTIONS[id];
+          var affordable = canAfford(st.res, action.cost || {});
+          var effectText = describeEffects(scn, action.gain || {}).join(' · ');
+          return '<div class="state-action-card">' +
+            '<div class="sac-main"><div class="sac-title">' + action.name + '</div><p>' + action.desc + '</p><span class="sac-gain">' + effectText + '</span></div>' +
+            '<div class="sac-side"><span class="sac-cost">' + costText(action.cost) + '</span>' +
+              '<button type="button" class="btn btn-sm ' + (affordable ? 'btn-gold' : '') + '" data-internal-action="' + id + '"' + (affordable ? '' : ' disabled') + '>' +
+                (affordable ? '执行' : '不足') +
+              '</button></div>' +
+          '</div>';
+        }).join('') + '</div>' +
+        '<p class="state-note">粮草与军饷每月扣除部队维护；不足时民心下降，军饷短缺还会滋生腐败。</p>';
+    } else if (view === 'diplomacy') {
+      var targets = validDiploTargets(scn);
+      var target = ensureDiploTarget(scn);
+      if (!target) {
+        body = '<p class="focus-empty">当前已无其他可交涉势力。</p>';
+      } else {
+        var rel = diploState(G, G.playerId, target.id);
+        var selectedDef = ui.selectedRegion ? regionDef(scn, ui.selectedRegion) : null;
+        var selectedReg = ui.selectedRegion ? G.regions[ui.selectedRegion] : null;
+        var cedeReady = selectedDef && selectedReg && selectedReg.owner === G.playerId &&
+          selectedDef.id !== fdef.capital && ownedRegionIds(G, G.playerId).length > 1;
+        var actions = [
+          { id: 'gift', name: '赠礼', note: '关系 +18，每目标每月一次', cost: { ic: 12 } },
+          { id: 'truce', name: '互不侵犯', note: '需关系 45，持续 5 个月', cost: { pp: 2 } },
+          { id: 'alliance', name: '缔结同盟', note: '需关系 65，双方不得互攻', cost: { pp: 4, ic: 6 } },
+          { id: 'aid', name: '请求援助', note: '仅盟友，每 4 个月一次', cost: {} },
+          { id: 'cede', name: '割地求盟', note: cedeReady ? '割让已选地块 ' + selectedDef.name : '先选中非首都己方地块', cost: {} }
+        ];
+        body =
+          '<div class="state-section-head"><strong>外交对象</strong><span>选择目标后执行交涉</span></div>' +
+          renderDiploTargetBar(scn, targets, target.id) +
+          '<div class="diplo-card">' +
+            '<div class="diplo-head"><div><strong>' + target.name + '</strong><span>' + target.leader + ' · ' + target.bonus + '</span></div>' +
+              '<span class="diplo-status ' + (rel.alliance ? 'is-alliance' : (rel.truce ? 'is-truce' : '')) + '">' + relationLabel(rel) + '</span></div>' +
+            '<div class="diplo-rel-row"><span>关系</span><strong>' + rel.relation + ' / 100</strong></div>' +
+            '<div class="state-bar diplo-bar"><span style="width:' + rel.relation + '%;background:#7fb1df"></span></div>' +
+          '</div>' +
+          '<div class="diplo-action-list">' + actions.map(function (action) {
+            var affordable = canAfford(st.res, action.cost || {});
+            var preBlocked = !affordable ||
+              (action.id === 'truce' && (rel.alliance || rel.relation < 45)) ||
+              (action.id === 'alliance' && rel.alliance) ||
+              (action.id === 'aid' && (!rel.alliance || (rel.aidTurn && G.turn - rel.aidTurn < 4))) ||
+              (action.id === 'cede' && !cedeReady);
+            return '<button type="button" class="diplo-action ' + (preBlocked ? 'is-lack' : '') + '" data-diplo-action="' + action.id + '">' +
+              '<span class="da-main"><strong>' + action.name + '</strong><small>' + action.note + '</small></span>' +
+              '<span class="da-cost">' + costText(action.cost) + '</span>' +
+            '</button>';
+          }).join('') + '</div>' +
+          '<p class="state-note">同盟与互不侵犯生效期间，双方均不能在舆图上互相进攻。割地会降低 5 点正统性。</p>';
+      }
+    } else {
+      var spyTargets = validDiploTargets(scn);
+      var spyTarget = ensureDiploTarget(scn);
+      if (!spyTarget) {
+        body = '<p class="focus-empty">当前已无可派遣密探的目标。</p>';
+      } else {
+        var heroes = (fdef.heroes || []).map(function (hdef) { return { def: hdef, state: G.heroes[hdef.id] }; })
+          .filter(function (item) { return item.state && item.state.alive; });
+        body =
+          '<div class="state-section-head"><strong>密探目标</strong><span>任务会降低双方关系</span></div>' +
+          renderDiploTargetBar(scn, spyTargets, spyTarget.id) +
+          '<div class="spy-list">' + Object.keys(SPY_MISSIONS).map(function (missionId) {
+            var mission = SPY_MISSIONS[missionId];
+            var enabled = null;
+            var options = heroes.map(function (item) {
+              var info = spyMissionInspect(G, item.def.id, missionId, spyTarget.id);
+              var firstOk = info.ok && !enabled;
+              if (firstOk) enabled = item.def.id;
+              var stateText = item.state.wounded > 0 ? '养伤 ' + item.state.wounded + ' 月' :
+                (item.state.cooldown > 0 ? '休整 ' + item.state.cooldown + ' 月' : (info.ok ? '可执行' : info.reason));
+              return '<option value="' + item.def.id + '"' + (info.ok ? '' : ' disabled') + (firstOk ? ' selected' : '') + '>' + item.def.name + ' · ' + stateText + '</option>';
+            }).join('');
+            var targetRegionId = spyTargetRegion(G, missionId, spyTarget.id);
+            var targetLine = targetRegionId ? '目标地块：' + regionName(scn, targetRegionId) : '';
+            return '<div class="spy-card">' +
+              '<div class="spy-head"><div><strong>' + mission.name + '</strong><span>' + mission.desc + '</span></div><span class="spy-cd">冷却 ' + mission.cooldown + ' 月</span></div>' +
+              (targetLine ? '<div class="spy-target-line">' + targetLine + '</div>' : '') +
+              '<div class="spy-foot">' +
+                '<select class="state-select" data-spy-hero="' + missionId + '" aria-label="选择执行宗师"' + (heroes.length ? '' : ' disabled') + '>' +
+                  (options || '<option>暂无可用宗师</option>') +
+                '</select>' +
+                '<button type="button" class="btn btn-sm ' + (enabled ? 'btn-gold' : '') + '" data-spy-go="' + missionId + '"' + (enabled ? '' : ' disabled') + '>执行</button>' +
+              '</div>' +
+              '<div class="spy-cost">' + costText(mission.cost) + '</div>' +
+            '</div>';
+          }).join('') + '</div>' +
+          '<p class="state-note">密探行动与宗师绝学共用休整冷却。偷取秘籍首次得手会永久增加灵气收入。</p>';
+      }
+    }
+
+    return '<div class="state-subtabs">' + viewTabs + '</div>' + statusCards + body;
+  }
+
   function renderWorldTab(scn) {
     var totalVp = scn.regions.reduce(function (sum, r) { return sum + r.vp; }, 0);
     var rows = scn.factions.map(function (f) {
@@ -2138,6 +2820,40 @@
         ui.tab = btn.getAttribute('data-tab');
         ui.targetHeroId = null;
         render();
+      };
+    });
+
+    qsa('[data-state-view]').forEach(function (btn) {
+      btn.onclick = function () {
+        ui.stateView = btn.getAttribute('data-state-view');
+        render();
+      };
+    });
+
+    qsa('[data-internal-action]').forEach(function (btn) {
+      btn.onclick = function () {
+        internalAction(btn.getAttribute('data-internal-action'));
+      };
+    });
+
+    qsa('[data-diplo-target]').forEach(function (btn) {
+      btn.onclick = function () {
+        ui.diploTarget = btn.getAttribute('data-diplo-target');
+        render();
+      };
+    });
+
+    qsa('[data-diplo-action]').forEach(function (btn) {
+      btn.onclick = function () {
+        diplomacyAction(btn.getAttribute('data-diplo-action'), ui.diploTarget);
+      };
+    });
+
+    qsa('[data-spy-go]').forEach(function (btn) {
+      btn.onclick = function () {
+        var select = btn.parentNode.querySelector('[data-spy-hero]');
+        if (!select) return;
+        dispatchSpy(select.value, btn.getAttribute('data-spy-go'), ui.diploTarget);
       };
     });
 
@@ -2216,6 +2932,11 @@
         if (reg.owner === G.playerId) {
           ui.move = { from: selectedId, to: regionId, qty: emptyUnits() };
           render();
+          return;
+        }
+        if (isDiplomacySafe(G, G.playerId, reg.owner)) {
+          var rel = diploState(G, G.playerId, reg.owner);
+          showToast('与 ' + factionName(scn, reg.owner) + (rel && rel.alliance ? ' 处于同盟，不能进攻。' : ' 的互不侵犯条约尚未到期。'));
           return;
         }
         ui.battle = { sourceId: selectedId, targetId: regionId, tactic: 'assault' };
@@ -2473,11 +3194,12 @@
     var items = [
       { icon: 'swords', title: '选择与进攻', text: '点击己方地块选中，再点击相邻的非己方地块查看战况并发起进攻。进攻会投入该地块全部驻军，胜则占领，败则残部退回。' },
       { icon: 'move', title: '调动与换防', text: '选中己方地块后，点击相邻己方地块可调动驻军。在「武将」页选择换防，再点击己方地块，即可让宗师移驻并提供攻守加成。' },
-      { icon: 'scroll', title: '国策与资源', text: '每月获得一次收入，选定的国策每次推进一格。工业用于征召常规与精锐，灵气用于供养玄兵；政治点只用于事件与气运，不会消耗。' },
+      { icon: 'scroll', title: '国策与资源', text: '每月获得一次收入，选定的国策每次推进一格。工业、人力与灵气用于征召部队和宗师绝学；粮草与军饷每月扣除部队维护，政治点用于内政、外交与密探。' },
       { icon: 'sparkles', title: '宗师绝学与成长', text: '宗师随驻防地块参加攻防并积累历练，升级后攻守再加成。绝学消耗灵气，施放后进入冷却；战败时宗师可能负伤，负伤期间不能助阵或施放绝学。' },
       { icon: 'shield', title: '工事、补给与战法', text: '地块须有道路连回本方控制的首都，否则补给中断、攻守 -18%。工业与人力可把地块工事修至三级；出征前可选包抄、夜袭、宗师斩将或稳扎稳打。国策选定二级路线后，其余两条三级路线会锁定。' },
       { icon: 'scroll', title: '历史事件与连锁', text: '推进月份时会触发历史事件。不同选择会改变资源、军队与加成，并累积历史改写度；部分选择会在数月后开启新的历史连锁。' },
-      { icon: 'crown', title: '胜负条件', text: '二十四个回合内占领至少九块地，或让其他势力全部出局即可提前统合天下。终局按战略价值结算 S、A、B、C 评级。' }
+      { icon: 'crown', title: '内政、外交与密探', text: '在「内政」页可用粮草、军饷与政治点安抚民心、整顿吏治；也可向其他势力赠礼、缔约、结盟或请求援助。同盟与互不侵犯期间双方不得互相进攻。宗师还能执行密探任务，但会降低关系并进入休整。' },
+      { icon: 'crown', title: '胜负条件', text: '在限定回合内占领至少七成地块，或让其他势力全部出局即可提前统合天下。终局按战略价值结算 S、A、B、C 评级。' }
     ];
     return '<div class="modal-backdrop" data-modal-close="help"><div class="modal wide" role="dialog" aria-modal="true" aria-label="军令须知">' +
       '<div class="modal-pad">' +
