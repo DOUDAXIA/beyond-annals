@@ -120,12 +120,12 @@
       { id: 'xian', name: '西安', x: 280, y: 220, terrain: '名城', def: 1.25, yield: { ic: 4, mp: 4, qi: 1 }, vp: 3, owner: 'jinsui', units: u(2) },
       { id: 'nanjing', name: '南京', x: 446, y: 232, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 3, qi: 1 }, vp: 3, owner: 'neutral', units: u(4, 2) },
       { id: 'shanghai', name: '上海', x: 512, y: 248, terrain: '名城', def: 1.15, yield: { ic: 7, mp: 4, qi: 0 }, vp: 3, owner: 'neutral', units: u(3, 1) },
-      { id: 'wuhan', name: '武汉', x: 372, y: 275, terrain: '名城', def: 1.2, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'neutral', units: u(3, 1) },
+      { id: 'wuhan', name: '武汉', x: 350, y: 275, terrain: '名城', def: 1.2, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'neutral', units: u(3, 1) },
       { id: 'chengdu', name: '成都', x: 212, y: 302, terrain: '平原', def: 1.05, yield: { ic: 4, mp: 4, qi: 2 }, vp: 2, owner: 'chuanjun', units: u(3, 1, 1) },
       { id: 'chongqing', name: '重庆', x: 284, y: 340, terrain: '山地', def: 1.35, yield: { ic: 3, mp: 3, qi: 2 }, vp: 2, owner: 'chuanjun', units: u(2) },
       { id: 'changsha', name: '长沙', x: 416, y: 348, terrain: '平原', def: 1.05, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
       { id: 'guilin', name: '桂林', x: 362, y: 408, terrain: '山地', def: 1.3, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'guixi', units: u(2) },
-      { id: 'guangzhou', name: '广州', x: 466, y: 426, terrain: '名城', def: 1.15, yield: { ic: 6, mp: 4, qi: 0 }, vp: 3, owner: 'guixi', units: u(3, 1, 1) }
+      { id: 'guangzhou', name: '广州', x: 490, y: 426, terrain: '名城', def: 1.15, yield: { ic: 6, mp: 4, qi: 0 }, vp: 3, owner: 'guixi', units: u(3, 1, 1) }
     ],
     edges: [
       ['fengtian', 'beiping'], ['beiping', 'taiyuan'], ['beiping', 'nanjing'],
@@ -280,7 +280,7 @@
     ],
     regions: [
       { id: 'youzhou', name: '幽州', x: 505, y: 58, terrain: '平原', def: 1.05, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
-      { id: 'jizhou', name: '冀州', x: 420, y: 118, terrain: '平原', def: 1.05, yield: { ic: 5, mp: 4, qi: 0 }, vp: 3, owner: 'yuanshao', units: u(3, 1, 1) },
+      { id: 'jizhou', name: '冀州', x: 420, y: 100, terrain: '平原', def: 1.05, yield: { ic: 5, mp: 4, qi: 0 }, vp: 3, owner: 'yuanshao', units: u(3, 1, 1) },
       { id: 'bingzhou', name: '并州', x: 332, y: 124, terrain: '山地', def: 1.3, yield: { ic: 3, mp: 3, qi: 1 }, vp: 2, owner: 'yuanshao', units: u(2) },
       { id: 'yanzhou', name: '兖州', x: 420, y: 196, terrain: '平原', def: 1.1, yield: { ic: 5, mp: 4, qi: 0 }, vp: 3, owner: 'caocao', units: u(3, 1, 1) },
       { id: 'xuzhou', name: '徐州', x: 500, y: 204, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'caocao', units: u(2) },
@@ -288,7 +288,7 @@
       { id: 'changan', name: '长安', x: 260, y: 248, terrain: '名城', def: 1.25, yield: { ic: 4, mp: 3, qi: 2 }, vp: 3, owner: 'dongzhuo', units: u(2) },
       { id: 'jingzhou', name: '荆州', x: 346, y: 302, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 1 }, vp: 3, owner: 'sunjian', units: u(3, 1, 1) },
       { id: 'jiangdong', name: '江东', x: 492, y: 306, terrain: '名城', def: 1.15, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'sunjian', units: u(2) },
-      { id: 'hanzhong', name: '汉中', x: 196, y: 316, terrain: '山地', def: 1.35, yield: { ic: 3, mp: 3, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
+      { id: 'hanzhong', name: '汉中', x: 196, y: 290, terrain: '山地', def: 1.35, yield: { ic: 3, mp: 3, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
       { id: 'yizhou', name: '益州', x: 208, y: 388, terrain: '平原', def: 1.1, yield: { ic: 5, mp: 5, qi: 1 }, vp: 3, owner: 'neutral', units: u(4, 2) },
       { id: 'huainan', name: '淮南', x: 438, y: 368, terrain: '平原', def: 1.05, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'neutral', units: u(3, 1) }
     ],
@@ -628,18 +628,18 @@
       }
     ],
     regions: [
-      { id: 'pengcheng', name: '彭城', x: 452, y: 252, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'xichu', units: u(3, 1, 1) },
-      { id: 'julu', name: '巨鹿', x: 458, y: 174, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'xichu', units: u(2, 1) },
-      { id: 'hanzhong', name: '汉中', x: 188, y: 310, terrain: '山地', def: 1.35, yield: { ic: 3, mp: 4, qi: 2 }, vp: 2, owner: 'han', units: u(3, 1, 1) },
-      { id: 'xingyang', name: '荥阳', x: 372, y: 256, terrain: '关隘', def: 1.3, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'han', units: u(2, 1) },
-      { id: 'linzi', name: '临淄', x: 512, y: 142, terrain: '名城', def: 1.2, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'qi', units: u(3, 1, 1) },
-      { id: 'handan', name: '邯郸', x: 420, y: 126, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'qi', units: u(2) },
-      { id: 'panyu', name: '番禺', x: 416, y: 428, terrain: '密林', def: 1.2, yield: { ic: 4, mp: 4, qi: 2 }, vp: 2, owner: 'nanyue', units: u(3, 1, 1) },
-      { id: 'kuiji', name: '会稽', x: 536, y: 344, terrain: '水乡', def: 1.15, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'nanyue', units: u(2, 1) },
-      { id: 'xianyang', name: '咸阳', x: 258, y: 232, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 3, qi: 2 }, vp: 3, owner: 'neutral', units: u(3, 1, 1) },
-      { id: 'luoyang', name: '洛阳', x: 346, y: 214, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'neutral', units: u(3, 1) },
-      { id: 'jiangling', name: '江陵', x: 326, y: 318, terrain: '水乡', def: 1.15, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
-      { id: 'gaixia', name: '垓下', x: 462, y: 332, terrain: '平原', def: 1.1, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(4, 2) }
+      { id: 'pengcheng', name: '彭城', x: 505, y: 210, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'xichu', units: u(3, 1, 1) },
+      { id: 'julu', name: '巨鹿', x: 280, y: 95, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'xichu', units: u(2, 1) },
+      { id: 'hanzhong', name: '汉中', x: 105, y: 330, terrain: '山地', def: 1.35, yield: { ic: 3, mp: 4, qi: 2 }, vp: 2, owner: 'han', units: u(3, 1, 1) },
+      { id: 'xingyang', name: '荥阳', x: 365, y: 210, terrain: '关隘', def: 1.3, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'han', units: u(2, 1) },
+      { id: 'linzi', name: '临淄', x: 525, y: 105, terrain: '名城', def: 1.2, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'qi', units: u(3, 1, 1) },
+      { id: 'handan', name: '邯郸', x: 410, y: 105, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'qi', units: u(2) },
+      { id: 'panyu', name: '番禺', x: 430, y: 430, terrain: '密林', def: 1.2, yield: { ic: 4, mp: 4, qi: 2 }, vp: 2, owner: 'nanyue', units: u(3, 1, 1) },
+      { id: 'kuiji', name: '会稽', x: 510, y: 330, terrain: '水乡', def: 1.15, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'nanyue', units: u(2, 1) },
+      { id: 'xianyang', name: '咸阳', x: 105, y: 210, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 3, qi: 2 }, vp: 3, owner: 'neutral', units: u(3, 1, 1) },
+      { id: 'luoyang', name: '洛阳', x: 235, y: 205, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'neutral', units: u(3, 1) },
+      { id: 'jiangling', name: '江陵', x: 235, y: 330, terrain: '水乡', def: 1.15, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
+      { id: 'gaixia', name: '垓下', x: 365, y: 330, terrain: '平原', def: 1.1, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(4, 2) }
     ],
     edges: [
       ['hanzhong', 'xianyang'], ['hanzhong', 'jiangling'], ['xianyang', 'luoyang'],
@@ -777,18 +777,18 @@
       }
     ],
     regions: [
-      { id: 'bianjing', name: '汴京', x: 410, y: 232, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'song', units: u(3, 1, 1) },
-      { id: 'xiangzhou', name: '相州', x: 446, y: 190, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'song', units: u(2, 1) },
-      { id: 'huining', name: '会宁', x: 542, y: 72, terrain: '雪原', def: 1.2, yield: { ic: 3, mp: 5, qi: 1 }, vp: 2, owner: 'jin', units: u(3, 1, 1) },
-      { id: 'taiyuan', name: '太原', x: 346, y: 158, terrain: '山地', def: 1.35, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'jin', units: u(2, 1) },
-      { id: 'zhending', name: '真定', x: 430, y: 160, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'jin', units: u(2) },
-      { id: 'xiangyang', name: '襄阳', x: 334, y: 316, terrain: '名城', def: 1.35, yield: { ic: 4, mp: 4, qi: 2 }, vp: 3, owner: 'wulin', units: u(3, 1, 1) },
-      { id: 'linan', name: '临安', x: 504, y: 334, terrain: '名城', def: 1.2, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'wulin', units: u(2, 1) },
-      { id: 'xingqing', name: '兴庆', x: 188, y: 176, terrain: '高原', def: 1.3, yield: { ic: 3, mp: 4, qi: 2 }, vp: 2, owner: 'xixia', units: u(3, 1, 1) },
-      { id: 'yanan', name: '延安', x: 244, y: 210, terrain: '山地', def: 1.3, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'xixia', units: u(2) },
-      { id: 'luoyang', name: '洛阳', x: 342, y: 228, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 3, qi: 1 }, vp: 3, owner: 'neutral', units: u(3, 1) },
-      { id: 'zhuxianzhen', name: '朱仙镇', x: 414, y: 276, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
-      { id: 'huangtiandang', name: '黄天荡', x: 504, y: 290, terrain: '水乡', def: 1.25, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(4, 2) }
+      { id: 'bianjing', name: '汴京', x: 385, y: 230, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'song', units: u(3, 1, 1) },
+      { id: 'xiangzhou', name: '相州', x: 525, y: 185, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'song', units: u(2, 1) },
+      { id: 'huining', name: '会宁', x: 535, y: 72, terrain: '雪原', def: 1.2, yield: { ic: 3, mp: 5, qi: 1 }, vp: 2, owner: 'jin', units: u(3, 1, 1) },
+      { id: 'taiyuan', name: '太原', x: 330, y: 115, terrain: '山地', def: 1.35, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'jin', units: u(2, 1) },
+      { id: 'zhending', name: '真定', x: 435, y: 130, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 0 }, vp: 2, owner: 'jin', units: u(2) },
+      { id: 'xiangyang', name: '襄阳', x: 315, y: 355, terrain: '名城', def: 1.35, yield: { ic: 4, mp: 4, qi: 2 }, vp: 3, owner: 'wulin', units: u(3, 1, 1) },
+      { id: 'linan', name: '临安', x: 535, y: 375, terrain: '名城', def: 1.2, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'wulin', units: u(2, 1) },
+      { id: 'xingqing', name: '兴庆', x: 105, y: 105, terrain: '高原', def: 1.3, yield: { ic: 3, mp: 4, qi: 2 }, vp: 2, owner: 'xixia', units: u(3, 1, 1) },
+      { id: 'yanan', name: '延安', x: 220, y: 145, terrain: '山地', def: 1.3, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'xixia', units: u(2) },
+      { id: 'luoyang', name: '洛阳', x: 265, y: 245, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 3, qi: 1 }, vp: 3, owner: 'neutral', units: u(3, 1) },
+      { id: 'zhuxianzhen', name: '朱仙镇', x: 505, y: 275, terrain: '平原', def: 1.1, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
+      { id: 'huangtiandang', name: '黄天荡', x: 420, y: 355, terrain: '水乡', def: 1.25, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(4, 2) }
     ],
     edges: [
       ['huining', 'zhending'], ['huining', 'taiyuan'], ['zhending', 'taiyuan'],
@@ -927,18 +927,18 @@
       }
     ],
     regions: [
-      { id: 'wagang', name: '瓦岗', x: 428, y: 228, terrain: '平原', def: 1.15, yield: { ic: 4, mp: 5, qi: 1 }, vp: 2, owner: 'wagang', units: u(3, 1, 1) },
-      { id: 'liyang', name: '黎阳', x: 442, y: 190, terrain: '粮仓', def: 1.2, yield: { ic: 4, mp: 5, qi: 0 }, vp: 2, owner: 'wagang', units: u(2, 1) },
-      { id: 'changan', name: '长安', x: 270, y: 246, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 2 }, vp: 3, owner: 'tang', units: u(3, 1, 1) },
-      { id: 'taiyuan', name: '太原', x: 340, y: 150, terrain: '山地', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'tang', units: u(2, 1) },
-      { id: 'leshou', name: '乐寿', x: 482, y: 142, terrain: '平原', def: 1.15, yield: { ic: 5, mp: 5, qi: 1 }, vp: 2, owner: 'xia', units: u(3, 1, 1) },
-      { id: 'youzhou', name: '幽州', x: 516, y: 100, terrain: '关隘', def: 1.25, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'xia', units: u(2, 1) },
-      { id: 'luoyang', name: '洛阳', x: 368, y: 238, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 2 }, vp: 3, owner: 'zheng', units: u(3, 1, 1) },
-      { id: 'hulao', name: '虎牢关', x: 398, y: 254, terrain: '关隘', def: 1.45, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'zheng', units: u(3, 1) },
-      { id: 'jiangdu', name: '江都', x: 512, y: 314, terrain: '水乡', def: 1.2, yield: { ic: 6, mp: 4, qi: 0 }, vp: 3, owner: 'neutral', units: u(3, 1) },
-      { id: 'xiangyang', name: '襄阳', x: 350, y: 304, terrain: '名城', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
-      { id: 'jiangling', name: '江陵', x: 334, y: 344, terrain: '水乡', def: 1.2, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(2, 1) },
-      { id: 'baling', name: '巴陵', x: 374, y: 386, terrain: '湖泽', def: 1.18, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(2) }
+      { id: 'wagang', name: '瓦岗', x: 485, y: 220, terrain: '平原', def: 1.15, yield: { ic: 4, mp: 5, qi: 1 }, vp: 2, owner: 'wagang', units: u(3, 1, 1) },
+      { id: 'liyang', name: '黎阳', x: 325, y: 220, terrain: '粮仓', def: 1.2, yield: { ic: 4, mp: 5, qi: 0 }, vp: 2, owner: 'wagang', units: u(2, 1) },
+      { id: 'changan', name: '长安', x: 90, y: 235, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 2 }, vp: 3, owner: 'tang', units: u(3, 1, 1) },
+      { id: 'taiyuan', name: '太原', x: 215, y: 105, terrain: '山地', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'tang', units: u(2, 1) },
+      { id: 'leshou', name: '乐寿', x: 385, y: 95, terrain: '平原', def: 1.15, yield: { ic: 5, mp: 5, qi: 1 }, vp: 2, owner: 'xia', units: u(3, 1, 1) },
+      { id: 'youzhou', name: '幽州', x: 530, y: 78, terrain: '关隘', def: 1.25, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'xia', units: u(2, 1) },
+      { id: 'luoyang', name: '洛阳', x: 215, y: 285, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 2 }, vp: 3, owner: 'zheng', units: u(3, 1, 1) },
+      { id: 'hulao', name: '虎牢关', x: 390, y: 300, terrain: '关隘', def: 1.45, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'zheng', units: u(3, 1) },
+      { id: 'jiangdu', name: '江都', x: 525, y: 345, terrain: '水乡', def: 1.2, yield: { ic: 6, mp: 4, qi: 0 }, vp: 3, owner: 'neutral', units: u(3, 1) },
+      { id: 'xiangyang', name: '襄阳', x: 140, y: 370, terrain: '名城', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
+      { id: 'jiangling', name: '江陵', x: 280, y: 380, terrain: '水乡', def: 1.2, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(2, 1) },
+      { id: 'baling', name: '巴陵', x: 430, y: 380, terrain: '湖泽', def: 1.18, yield: { ic: 3, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(2) }
     ],
     edges: [
       ['changan', 'taiyuan'], ['changan', 'xiangyang'], ['taiyuan', 'luoyang'],
@@ -1077,18 +1077,18 @@
       }
     ],
     regions: [
-      { id: 'beijing', name: '北京', x: 438, y: 146, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'ming', units: u(3, 1, 1) },
-      { id: 'ningyuan', name: '宁远', x: 492, y: 158, terrain: '关隘', def: 1.4, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'ming', units: u(3, 1) },
-      { id: 'taiyuan', name: '太原', x: 340, y: 172, terrain: '山地', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'ming', units: u(2, 1) },
-      { id: 'xian', name: '西安', x: 286, y: 246, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'dashun', units: u(3, 1, 1) },
-      { id: 'kaifeng', name: '开封', x: 386, y: 250, terrain: '平原', def: 1.2, yield: { ic: 5, mp: 5, qi: 0 }, vp: 2, owner: 'dashun', units: u(3, 1) },
-      { id: 'shengjing', name: '盛京', x: 536, y: 104, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 5, qi: 1 }, vp: 3, owner: 'qing', units: u(3, 1, 1) },
-      { id: 'monan', name: '漠南', x: 344, y: 92, terrain: '草原', def: 1.1, yield: { ic: 3, mp: 5, qi: 1 }, vp: 2, owner: 'qing', units: u(2, 1) },
-      { id: 'nanjing', name: '南京', x: 462, y: 322, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'donglin', units: u(3, 1, 1) },
-      { id: 'yangzhou', name: '扬州', x: 470, y: 286, terrain: '水乡', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'donglin', units: u(2, 1) },
-      { id: 'wuchang', name: '武昌', x: 374, y: 326, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'donglin', units: u(2, 1) },
-      { id: 'shanhaiguan', name: '山海关', x: 478, y: 160, terrain: '关隘', def: 1.5, yield: { ic: 3, mp: 4, qi: 1 }, vp: 3, owner: 'neutral', units: u(4, 2) },
-      { id: 'chengdu', name: '成都', x: 218, y: 352, terrain: '平原', def: 1.2, yield: { ic: 5, mp: 5, qi: 2 }, vp: 2, owner: 'neutral', units: u(3, 1) }
+      { id: 'beijing', name: '北京', x: 345, y: 190, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'ming', units: u(3, 1, 1) },
+      { id: 'ningyuan', name: '宁远', x: 415, y: 105, terrain: '关隘', def: 1.4, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'ming', units: u(3, 1) },
+      { id: 'taiyuan', name: '太原', x: 210, y: 190, terrain: '山地', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'ming', units: u(2, 1) },
+      { id: 'xian', name: '西安', x: 95, y: 300, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'dashun', units: u(3, 1, 1) },
+      { id: 'kaifeng', name: '开封', x: 270, y: 300, terrain: '平原', def: 1.2, yield: { ic: 5, mp: 5, qi: 0 }, vp: 2, owner: 'dashun', units: u(3, 1) },
+      { id: 'shengjing', name: '盛京', x: 535, y: 72, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 5, qi: 1 }, vp: 3, owner: 'qing', units: u(3, 1, 1) },
+      { id: 'monan', name: '漠南', x: 175, y: 92, terrain: '草原', def: 1.1, yield: { ic: 3, mp: 5, qi: 1 }, vp: 2, owner: 'qing', units: u(2, 1) },
+      { id: 'nanjing', name: '南京', x: 485, y: 410, terrain: '名城', def: 1.35, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'donglin', units: u(3, 1, 1) },
+      { id: 'yangzhou', name: '扬州', x: 520, y: 300, terrain: '水乡', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'donglin', units: u(2, 1) },
+      { id: 'wuchang', name: '武昌', x: 370, y: 335, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'donglin', units: u(2, 1) },
+      { id: 'shanhaiguan', name: '山海关', x: 525, y: 190, terrain: '关隘', def: 1.5, yield: { ic: 3, mp: 4, qi: 1 }, vp: 3, owner: 'neutral', units: u(4, 2) },
+      { id: 'chengdu', name: '成都', x: 85, y: 405, terrain: '平原', def: 1.2, yield: { ic: 5, mp: 5, qi: 2 }, vp: 2, owner: 'neutral', units: u(3, 1) }
     ],
     edges: [
       ['shengjing', 'shanhaiguan'], ['shengjing', 'ningyuan'], ['shengjing', 'monan'],
@@ -1227,18 +1227,18 @@
       }
     ],
     regions: [
-      { id: 'tianjing', name: '天京', x: 456, y: 314, terrain: '名城', def: 1.3, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'taiping', units: u(3, 1, 1) },
-      { id: 'anchang', name: '安庆', x: 418, y: 316, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'taiping', units: u(2, 1) },
-      { id: 'jiujiang', name: '九江', x: 420, y: 350, terrain: '水乡', def: 1.2, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'taiping', units: u(2, 1) },
-      { id: 'changsha', name: '长沙', x: 372, y: 382, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 5, qi: 1 }, vp: 3, owner: 'xiang', units: u(3, 1, 1) },
-      { id: 'wuchang', name: '武昌', x: 368, y: 330, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'xiang', units: u(3, 1) },
-      { id: 'anqing', name: '安庆水师', x: 398, y: 300, terrain: '水乡', def: 1.2, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'xiang', units: u(2, 1) },
-      { id: 'shanghai', name: '上海', x: 530, y: 332, terrain: '名城', def: 1.25, yield: { ic: 8, mp: 4, qi: 0 }, vp: 3, owner: 'western', units: u(3, 1, 1) },
-      { id: 'guangzhou', name: '广州', x: 466, y: 448, terrain: '名城', def: 1.2, yield: { ic: 7, mp: 5, qi: 0 }, vp: 3, owner: 'western', units: u(3, 1) },
-      { id: 'wudang', name: '武当', x: 304, y: 318, terrain: '山地', def: 1.4, yield: { ic: 3, mp: 4, qi: 2 }, vp: 2, owner: 'mystic', units: u(2, 1, 1) },
-      { id: 'chengdu', name: '成都', x: 216, y: 356, terrain: '平原', def: 1.2, yield: { ic: 5, mp: 5, qi: 2 }, vp: 2, owner: 'mystic', units: u(2, 1) },
-      { id: 'yangzhou', name: '扬州', x: 472, y: 280, terrain: '水乡', def: 1.2, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
-      { id: 'guilin', name: '桂林', x: 316, y: 414, terrain: '山地', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) }
+      { id: 'tianjing', name: '天京', x: 410, y: 195, terrain: '名城', def: 1.3, yield: { ic: 6, mp: 4, qi: 1 }, vp: 3, owner: 'taiping', units: u(3, 1, 1) },
+      { id: 'anchang', name: '安庆', x: 275, y: 110, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'taiping', units: u(2, 1) },
+      { id: 'jiujiang', name: '九江', x: 440, y: 315, terrain: '水乡', def: 1.2, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'taiping', units: u(2, 1) },
+      { id: 'changsha', name: '长沙', x: 300, y: 405, terrain: '名城', def: 1.3, yield: { ic: 5, mp: 5, qi: 1 }, vp: 3, owner: 'xiang', units: u(3, 1, 1) },
+      { id: 'wuchang', name: '武昌', x: 340, y: 290, terrain: '名城', def: 1.25, yield: { ic: 5, mp: 4, qi: 1 }, vp: 3, owner: 'xiang', units: u(3, 1) },
+      { id: 'anqing', name: '安庆水师', x: 230, y: 235, terrain: '水乡', def: 1.2, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'xiang', units: u(2, 1) },
+      { id: 'shanghai', name: '上海', x: 545, y: 280, terrain: '名城', def: 1.25, yield: { ic: 8, mp: 4, qi: 0 }, vp: 3, owner: 'western', units: u(3, 1, 1) },
+      { id: 'guangzhou', name: '广州', x: 455, y: 420, terrain: '名城', def: 1.2, yield: { ic: 7, mp: 5, qi: 0 }, vp: 3, owner: 'western', units: u(3, 1) },
+      { id: 'wudang', name: '武当', x: 125, y: 155, terrain: '山地', def: 1.4, yield: { ic: 3, mp: 4, qi: 2 }, vp: 2, owner: 'mystic', units: u(2, 1, 1) },
+      { id: 'chengdu', name: '成都', x: 70, y: 305, terrain: '平原', def: 1.2, yield: { ic: 5, mp: 5, qi: 2 }, vp: 2, owner: 'mystic', units: u(2, 1) },
+      { id: 'yangzhou', name: '扬州', x: 515, y: 100, terrain: '水乡', def: 1.2, yield: { ic: 5, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) },
+      { id: 'guilin', name: '桂林', x: 155, y: 410, terrain: '山地', def: 1.3, yield: { ic: 4, mp: 4, qi: 1 }, vp: 2, owner: 'neutral', units: u(3, 1) }
     ],
     edges: [
       ['guilin', 'changsha'], ['guilin', 'guangzhou'], ['guilin', 'wudang'],
